@@ -1,0 +1,9 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--pg-bg);
+  color: var(--pg-text);
+  transition: background 0.2s ease, color 0.2s ease;
+}
