@@ -20,12 +20,10 @@ export function Header({ title, logo, logoAlt, githubLink, className, ...props }
       className={classes}
       {...props}
     >
-      {logo ? (
-        <Logo
-          src={logo}
-          alt={logoAlt}
-        />
-      ) : null}
+      <Logo
+        src={logo}
+        alt={logoAlt}
+      />
       {title ? <Title>{title}</Title> : null}
       {githubLink ? (
         <a

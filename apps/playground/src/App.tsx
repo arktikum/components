@@ -60,7 +60,6 @@ export function App() {
   return (
     <Layout>
       <Header
-        logo={`${import.meta.env.BASE_URL}icons/arkticum.svg`}
         title="Arktikum Playground"
         githubLink="https://github.com/arktikum/site"
       />
