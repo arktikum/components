@@ -4,6 +4,9 @@ export type { ButtonProps } from '@/components/Button/index.ts'
 export { Body } from '@/components/Body/index.ts'
 export type { BodyProps } from '@/components/Body/index.ts'
 
+export { Favicon } from '@/components/Favicon/index.ts'
+export type { FaviconProps } from '@/components/Favicon/index.ts'
+
 export { Header } from '@/components/Header/index.ts'
 export type { HeaderProps } from '@/components/Header/index.ts'
 

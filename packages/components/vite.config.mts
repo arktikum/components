@@ -1,3 +1,4 @@
+import { copyFileSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 import { defineConfig } from 'vite'
@@ -5,6 +6,17 @@ import dts from 'vite-plugin-dts'
 import checker from 'vite-plugin-checker'
 
 import { dynamicTSConfig, externalizeAllDependencies } from '../../vite.config.mjs'
+
+function copyIcons() {
+  return {
+    name: 'copy-icons',
+    closeBundle() {
+      const iconDir = resolve(process.cwd(), 'dist/icons')
+      mkdirSync(iconDir, { recursive: true })
+      copyFileSync(resolve(process.cwd(), 'src/components/Logo/arkticum.svg'), resolve(iconDir, 'arkticum.svg'))
+    },
+  }
+}
 
 export default defineConfig({
   define: {
@@ -20,6 +32,7 @@ export default defineConfig({
         tsconfigPath: dynamicTSConfig(),
       },
     }),
+    copyIcons(),
   ],
   resolve: {
     alias: {

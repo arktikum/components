@@ -1,6 +1,7 @@
 import {
   Body,
   Button,
+  Favicon,
   FloatingToolbar,
   FloatingToolbarDivider,
   FloatingToolbarField,
@@ -63,6 +64,7 @@ export function App() {
 
   return (
     <Layout>
+      <Favicon />
       <Header
         title="Arktikum Playground"
         githubLink="https://github.com/arktikum/site"
