@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from 'react'
+import type { HTMLAttributes, ReactNode } from 'react'
 
 import { Logo } from '@/components/Logo/index.ts'
 import { Title } from '@/components/Title/index.ts'
@@ -10,9 +10,10 @@ export interface HeaderProps extends Omit<HTMLAttributes<HTMLElement>, 'children
   logo?: string
   logoAlt?: string
   githubLink?: string
+  toolbar?: ReactNode
 }
 
-export function Header({ title, logo, logoAlt, githubLink, className, ...props }: HeaderProps) {
+export function Header({ title, logo, logoAlt, githubLink, toolbar, className, ...props }: HeaderProps) {
   const classes = [styles.header, className].filter(Boolean).join(' ')
 
   return (
@@ -25,6 +26,7 @@ export function Header({ title, logo, logoAlt, githubLink, className, ...props }
         alt={logoAlt}
       />
       {title ? <Title>{title}</Title> : null}
+      {toolbar ? <div className={styles.toolbar}>{toolbar}</div> : null}
       {githubLink ? (
         <a
           className={styles.githubLink}

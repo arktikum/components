@@ -16,6 +16,9 @@ export type { LogoProps } from '@/components/Logo/index.ts'
 export { Select } from '@/components/Select/index.ts'
 export type { SelectProps } from '@/components/Select/index.ts'
 
+export { Switcher, SwitcherItem } from '@/components/Switcher/index.ts'
+export type { SwitcherItemProps, SwitcherProps } from '@/components/Switcher/index.ts'
+
 export { Title } from '@/components/Title/index.ts'
 export type { TitleProps } from '@/components/Title/index.ts'
 
