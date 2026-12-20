@@ -1,6 +1,6 @@
 import type { ReactNode, UIEvent } from 'react'
 
-import { Fragment, useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import { CollapseIcon } from '@/components/icons/index.ts'
 
@@ -49,6 +49,12 @@ export interface ListProps<T> {
   minWidth?: number
   maxWidth?: number
   onWidthChange?: (width: number) => void
+  /**
+   * Optional width in pixels. When provided it overrides the default CSS
+   * width and acts as the initial width (updates are kept in sync, so it can
+   * be used as a controlled value via `onWidthChange`).
+   */
+  width?: number
 
   /**
    * Virtualization is enabled when `totalHeight`, `scrollTop` and
@@ -95,6 +101,7 @@ export function List<T>({
   minWidth = 160,
   maxWidth = 600,
   onWidthChange,
+  width: widthProp,
   totalHeight,
   scrollTop,
   onScrollTopChange,
@@ -103,7 +110,14 @@ export function List<T>({
   const scrollRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const resizeDragRef = useRef<{ startX: number; startWidth: number } | null>(null)
-  const [width, setWidth] = useState<number | null>(null)
+  const [width, setWidth] = useState<number | null>(widthProp ?? null)
+
+  // Keep the internal width in sync when the caller controls it.
+  useEffect(() => {
+    if (widthProp !== undefined) {
+      setWidth(widthProp)
+    }
+  }, [widthProp])
   const isSyncingRef = useRef(false)
   const rafRef = useRef(0)
 
