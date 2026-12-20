@@ -1,6 +1,6 @@
 {
   "name": "@arktikum/components-site",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Reusable React UI components for building playgrounds.",
   "keywords": [
     "playground",
@@ -32,7 +32,8 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./icons/*": "./dist/icons/*"
   },
   "sideEffects": [
     "**/*.css"

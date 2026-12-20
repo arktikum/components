@@ -1,6 +1,7 @@
 import {
   Body,
   Button,
+  Favicon,
   FloatingToolbar,
   FloatingToolbarDivider,
   FloatingToolbarField,
@@ -10,6 +11,8 @@ import {
   Header,
   Layout,
   Select,
+  Switcher,
+  SwitcherItem,
 } from '@arktikum/components-site'
 import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from 'react'
 
@@ -19,6 +22,7 @@ import '@arktikum/components-site/styles.css'
 
 const SAMPLE_SIZES = [10, 100, 1_000, 10_000, 100_000, 1_000_000] as const
 const TIME_UNITS = ['hour', 'day', 'week', 'month', 'quarter', 'year'] as const
+const VIEWS = ['gantt', 'grid', 'timeline'] as const
 const ZOOM_MIN = 5
 const ZOOM_MAX = 200
 
@@ -27,6 +31,7 @@ export function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
   const [zoom, setZoom] = useState(30)
   const [scale, setScale] = useState('day')
+  const [view, setView] = useState('gantt')
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -53,15 +58,48 @@ export function App() {
   }, [])
 
   const summary = useMemo(
-    () => `${sampleSize.toLocaleString()} rows · ${zoom}px per unit · ${scale}`,
-    [sampleSize, zoom, scale]
+    () => `${sampleSize.toLocaleString()} rows · ${zoom}px per unit · ${scale} · ${view}`,
+    [sampleSize, zoom, scale, view]
   )
 
   return (
     <Layout>
+      <Favicon />
       <Header
         title="Arktikum Playground"
         githubLink="https://github.com/arktikum/site"
+        toolbar={
+          <>
+            <Switcher
+              value={view}
+              onValueChange={setView}
+              aria-label="View mode"
+            >
+              {VIEWS.map((item) => (
+                <SwitcherItem
+                  key={item}
+                  value={item}
+                >
+                  {item.charAt(0).toUpperCase() + item.slice(1)}
+                </SwitcherItem>
+              ))}
+            </Switcher>
+            <Button
+              variant="icon"
+              onClick={handleZoomOut}
+              title="Zoom out"
+            >
+              −
+            </Button>
+            <Button
+              variant="icon"
+              onClick={handleZoomIn}
+              title="Zoom in"
+            >
+              +
+            </Button>
+          </>
+        }
       />
 
       <Body>

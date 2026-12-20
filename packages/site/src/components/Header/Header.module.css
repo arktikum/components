@@ -8,6 +8,13 @@
   border-bottom: 1px solid var(--pg-border);
 }
 
+.toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+}
+
 .githubLink {
   display: inline-flex;
   align-items: center;

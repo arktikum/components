@@ -13,8 +13,18 @@ import '@arktikum/components-site/styles.css'
 
 - `Button`
 - `Select`
+- `Switcher` — shadcn-style tab list (no content) with a sliding active background
 - `Layout` — full-height app shell
 - `Body` — fills the remaining layout height
-- `Header` — configurable header with `title`, `logo` and `githubLink` props
+- `Favicon` — sets the page favicon (defaults to the Arktikum mark)
+- `Header` — configurable header with `title`, `logo`, `githubLink` and `toolbar` props
 - `Logo`, `Title` — header building blocks
 - `FloatingToolbar` and its layout pieces (`FloatingToolbarSection`, `FloatingToolbarDivider`, `FloatingToolbarField`, `FloatingToolbarFieldValue`, `FloatingToolbarIconGroup`)
+
+## Assets
+
+The Arktikum mark is published as a package asset and can be imported by any consumer:
+
+```ts
+import iconUrl from '@arktikum/components-site/icons/arkticum.svg'
+```
