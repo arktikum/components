@@ -5,15 +5,13 @@ Reusable React UI components for building playgrounds.
 ## Usage
 
 ```tsx
-import { Button, Header, Layout, Select, FloatingToolbar } from '@arktikum/components-site'
+import { Header, Layout, Select, FloatingToolbar } from '@arktikum/components-site'
 import '@arktikum/components-site/styles.css'
 ```
 
 ## Components
 
-- `Button`
 - `Select`
-- `Switcher` — shadcn-style tab list (no content) with a sliding active background
 - `Layout` — full-height app shell
 - `Body` — fills the remaining layout height
 - `Favicon` — sets the page favicon (defaults to the Arktikum mark)

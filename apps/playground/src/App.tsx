@@ -1,6 +1,6 @@
+import { Button, Switcher, SwitcherItem } from '@arktikum/components-react'
 import {
   Body,
-  Button,
   Favicon,
   FloatingToolbar,
   FloatingToolbarDivider,
@@ -11,8 +11,6 @@ import {
   Header,
   Layout,
   Select,
-  Switcher,
-  SwitcherItem,
 } from '@arktikum/components-site'
 import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from 'react'
 

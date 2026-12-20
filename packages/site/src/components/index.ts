@@ -1,6 +1,3 @@
-export { Button } from './Button/index.ts'
-export type { ButtonProps } from './Button/index.ts'
-
 export { Body } from './Body/index.ts'
 export type { BodyProps } from './Body/index.ts'
 
@@ -18,9 +15,6 @@ export type { LogoProps } from './Logo/index.ts'
 
 export { Select } from './Select/index.ts'
 export type { SelectProps } from './Select/index.ts'
-
-export { Switcher, SwitcherItem } from './Switcher/index.ts'
-export type { SwitcherItemProps, SwitcherProps } from './Switcher/index.ts'
 
 export { Title } from './Title/index.ts'
 export type { TitleProps } from './Title/index.ts'
