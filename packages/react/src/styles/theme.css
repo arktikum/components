@@ -1,0 +1,25 @@
+/* Default (light) theme */
+:root {
+  /* Surface */
+  --ark-border: #e8e8ea;
+  --ark-text: #18181b;
+  --ark-text-secondary: #606066;
+  --ark-icon-color: #888888;
+  --ark-icon-color-hover: #606066;
+
+  /* Selection */
+  --ark-selection-border: #8b5cf6;
+
+  /* List */
+  --ark-list-bg: #f6f6f7;
+  --ark-list-header-color: var(--ark-text-secondary);
+  --ark-list-row-hover: rgba(0, 0, 0, 0.045);
+  --ark-list-row-selected: var(--ark-list-bg);
+  --ark-list-row-selected-text: var(--ark-text);
+
+  /* Layout */
+  --ark-radius: 6px;
+  --ark-row-height: 36px;
+  --ark-header-height: 48px;
+  --ark-task-list-width: 250px;
+}

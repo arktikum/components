@@ -1,0 +1,84 @@
+.list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--ark-task-list-width);
+  min-width: var(--ark-task-list-width);
+  border-right: 1px solid var(--ark-border);
+  background: var(--ark-list-bg);
+  overflow: hidden;
+}
+
+.resizeHandle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2px;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 4;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+
+.resizeHandle:hover,
+.resizeHandle:active {
+  background: var(--ark-selection-border);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: calc(var(--ark-header-height) / 2);
+  margin-bottom: calc(var(--ark-header-height) / 2);
+  padding: 0 10px 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ark-list-header-color);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.headerAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ark-icon-color);
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.headerAction:hover {
+  background: var(--ark-list-row-hover);
+  color: var(--ark-text);
+}
+
+.rows {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.rowsContent {
+  position: relative;
+}

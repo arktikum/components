@@ -1,0 +1,63 @@
+{
+  "name": "@arktikum/components-react",
+  "version": "0.0.1",
+  "description": "Reusable React UI components for building list sidebars.",
+  "keywords": [
+    "icons",
+    "list",
+    "react",
+    "react-component",
+    "react-components",
+    "separator",
+    "ui",
+    "ui-components",
+    "typescript"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "url": "https://github.com/arktikum/components"
+  },
+  "scripts": {
+    "dev:pckg": "NODE_ENV=development vite build",
+    "build": "nx build:pckg @arktikum/components-react",
+    "build:pckg": "NODE_ENV=production vite build",
+    "lint": "eslint . --fix",
+    "lint:check": "eslint ."
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "5.8.3",
+    "vite": "catalog:",
+    "vite-plugin-checker": "catalog:",
+    "vite-plugin-dts": "catalog:"
+  }
+}

@@ -1,0 +1,9 @@
+.separator {
+    display: inline-block;
+    height: 12px;
+    border-right: 1px solid var(--ark-border);
+}
+
+.bold {
+    border-color: var(--ark-icon-color);
+}

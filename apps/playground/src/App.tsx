@@ -17,7 +17,9 @@ import {
 import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from 'react'
 
 import styles from './App.module.css'
+import { ListExample } from './ListExample.tsx'
 
+import '@arktikum/components-react/styles.css'
 import '@arktikum/components-site/styles.css'
 
 const SAMPLE_SIZES = [10, 100, 1_000, 10_000, 100_000, 1_000_000] as const
@@ -103,13 +105,16 @@ export function App() {
       />
 
       <Body>
-        <div
-          className={styles.stage}
-          role="img"
-          aria-label="Gantt chart placeholder"
-        >
-          <p className={styles.stageTitle}>Gantt chart placeholder</p>
-          <p className={styles.stageMeta}>{summary}</p>
+        <div className={styles.content}>
+          <ListExample />
+          <div
+            className={styles.stage}
+            role="img"
+            aria-label="Gantt chart placeholder"
+          >
+            <p className={styles.stageTitle}>Gantt chart placeholder</p>
+            <p className={styles.stageMeta}>{summary}</p>
+          </div>
         </div>
 
         <FloatingToolbar>
