@@ -4,7 +4,7 @@ Monorepo for the Arktikum site and the reusable playground UI components.
 
 ## Structure
 
-- `packages/components` — reusable React components for building playgrounds (`@arktikum/site-components`)
+- `packages/site` — reusable React components for building playgrounds (`@arktikum/components-site`)
 - `apps/playground` — working playground example (`@arktikum/playground`)
 
 ## Commands

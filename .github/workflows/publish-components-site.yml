@@ -1,17 +1,17 @@
-name: Publish @arktikum/site-components
+name: Publish @arktikum/components-site
 
 on:
   workflow_dispatch:
   push:
     tags:
-      - 'site-components@*'
+      - 'components-site@*'
 
 permissions:
   contents: read
 
 jobs:
   publish:
-    name: Publish @arktikum/site-components
+    name: Publish @arktikum/components-site
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -31,10 +31,10 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build
-        run: pnpm --filter @arktikum/site-components run build:pckg
+        run: pnpm --filter @arktikum/components-site run build:pckg
 
       - name: Publish to npm
         run: pnpm publish --access public --no-git-checks
-        working-directory: packages/components
+        working-directory: packages/site
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

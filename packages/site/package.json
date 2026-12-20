@@ -1,5 +1,5 @@
 {
-  "name": "@arktikum/site-components",
+  "name": "@arktikum/components-site",
   "version": "0.0.2",
   "description": "Reusable React UI components for building playgrounds.",
   "keywords": [
@@ -14,11 +14,11 @@
   "type": "module",
   "license": "MIT",
   "repository": {
-    "url": "https://github.com/arktikum/site"
+    "url": "https://github.com/arktikum/components"
   },
   "scripts": {
     "dev:pckg": "NODE_ENV=development vite build",
-    "build": "nx build:pckg @arktikum/site-components",
+    "build": "nx build:pckg @arktikum/components-site",
     "build:pckg": "NODE_ENV=production vite build",
     "lint": "eslint . --fix",
     "lint:check": "eslint ."

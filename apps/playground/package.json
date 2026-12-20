@@ -12,7 +12,7 @@
     "lint:check": "eslint ."
   },
   "dependencies": {
-    "@arktikum/site-components": "workspace:*",
+    "@arktikum/components-site": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

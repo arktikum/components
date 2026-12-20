@@ -10,12 +10,12 @@ import {
   Header,
   Layout,
   Select,
-} from '@arktikum/site-components'
+} from '@arktikum/components-site'
 import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from 'react'
 
 import styles from './App.module.css'
 
-import '@arktikum/site-components/styles.css'
+import '@arktikum/components-site/styles.css'
 
 const SAMPLE_SIZES = [10, 100, 1_000, 10_000, 100_000, 1_000_000] as const
 const TIME_UNITS = ['hour', 'day', 'week', 'month', 'quarter', 'year'] as const

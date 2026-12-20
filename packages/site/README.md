@@ -1,12 +1,12 @@
-# @arktikum/site-components
+# @arktikum/components-site
 
 Reusable React UI components for building playgrounds.
 
 ## Usage
 
 ```tsx
-import { Button, Header, Layout, Select, FloatingToolbar } from '@arktikum/site-components'
-import '@arktikum/site-components/styles.css'
+import { Button, Header, Layout, Select, FloatingToolbar } from '@arktikum/components-site'
+import '@arktikum/components-site/styles.css'
 ```
 
 ## Components
