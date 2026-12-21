@@ -5,7 +5,7 @@
   height: 48px;
   padding: 0 20px 0 12px;
   background: var(--pg-surface);
-  border-bottom: 1px solid var(--pg-border);
+  border-bottom: 1px solid var(--pg-header-border);
 }
 
 .toolbar {

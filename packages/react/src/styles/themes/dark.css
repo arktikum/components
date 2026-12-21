@@ -3,7 +3,6 @@
 :root[data-theme='dark'],
 [data-theme='dark'] {
   /* Surface */
-  --ark-border: #26262b;
   --ark-text: #f4f4f5;
   --ark-text-secondary: #9d9da8;
   --ark-surface: #0e0e11;

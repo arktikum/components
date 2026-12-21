@@ -3,7 +3,6 @@
   --ark-font-size: 12px;
 
   /* Surface */
-  --ark-border: #e8e8ea;
   --ark-text: #18181b;
   --ark-text-secondary: #606066;
   --ark-surface: #ffffff;
@@ -32,8 +31,11 @@
   /* Button */
   --ark-button-bg: var(--ark-surface);
   --ark-button-bg-hover: var(--ark-muted);
-  --ark-button-border: var(--ark-border);
+  --ark-button-border: #e8e8ea;
   --ark-button-border-hover: #d4d4d8;
   --ark-button-color: var(--ark-text-secondary);
   --ark-button-color-hover: var(--ark-text);
+
+  /* Separator */
+  --ark-separator: var(--ark-button-border);
 }
