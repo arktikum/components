@@ -72,6 +72,7 @@ export function App() {
           <>
             <Switcher
               value={view}
+              size="small"
               onValueChange={setView}
               aria-label="View mode"
             >
@@ -98,6 +99,8 @@ export function App() {
             >
               +
             </Button>
+            <Button>Apply</Button>
+            <Button variant="link">Go to</Button>
           </>
         }
       />

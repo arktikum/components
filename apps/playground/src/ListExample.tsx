@@ -57,6 +57,7 @@ export function ListExample() {
       title="Tasks"
       collapsible
       collapsed={collapsed}
+      variant="island"
       onCollapse={handleCollapse}
       headerActions={
         <button

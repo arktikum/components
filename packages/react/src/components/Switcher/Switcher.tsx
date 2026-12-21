@@ -8,11 +8,9 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from 'react'
 
-import styles from './Switcher.module.css'
+import { cx } from '@/utils/classNames.ts'
 
-function cx(...classes: Array<string | false | null | undefined>) {
-  return classes.filter(Boolean).join(' ')
-}
+import styles from './Switcher.module.css'
 
 interface SwitcherContextValue {
   value: string
@@ -23,10 +21,12 @@ const SwitcherContext = createContext<SwitcherContextValue | null>(null)
 
 export interface SwitcherProps extends HTMLAttributes<HTMLDivElement> {
   value: string
+  size?: 'small' | 'medium'
   onValueChange: (value: string) => void
 }
 
 export function Switcher({ value, onValueChange, className, children, ...props }: SwitcherProps) {
+  const size = props.size ?? 'medium'
   const containerRef = useRef<HTMLDivElement>(null)
   const indicatorRef = useRef<HTMLSpanElement>(null)
 
@@ -70,7 +70,7 @@ export function Switcher({ value, onValueChange, className, children, ...props }
       <div
         ref={containerRef}
         role="group"
-        className={cx(styles.switcher, className)}
+        className={cx(styles.switcher, styles[size], className)}
         {...props}
       >
         <span

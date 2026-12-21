@@ -9,11 +9,12 @@ export interface HeaderProps extends Omit<HTMLAttributes<HTMLElement>, 'children
   title?: string
   logo?: string
   logoAlt?: string
+  logoSize?: 'small' | 'medium'
   githubLink?: string
   toolbar?: ReactNode
 }
 
-export function Header({ title, logo, logoAlt, githubLink, toolbar, className, ...props }: HeaderProps) {
+export function Header({ title, logo, logoSize, logoAlt, githubLink, toolbar, className, ...props }: HeaderProps) {
   const classes = [styles.header, className].filter(Boolean).join(' ')
 
   return (
@@ -23,6 +24,7 @@ export function Header({ title, logo, logoAlt, githubLink, toolbar, className, .
     >
       <Logo
         src={logo}
+        size={logoSize}
         alt={logoAlt}
       />
       {title ? <Title>{title}</Title> : null}

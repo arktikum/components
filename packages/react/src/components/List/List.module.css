@@ -4,26 +4,52 @@
   flex-direction: column;
   width: var(--ark-task-list-width);
   min-width: var(--ark-task-list-width);
-  border-right: 1px solid var(--ark-border);
   background: var(--ark-list-bg);
-  overflow: hidden;
+}
+
+.island.list {
+  border-radius: 12px;
+  border: 1px solid var(--ark-list-border);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  margin-right: 4px;
 }
 
 .resizeHandle {
   position: absolute;
   top: 0;
-  right: 0;
+  right: -4px;
   bottom: 0;
-  width: 2px;
+  width: 6px;
   cursor: col-resize;
   touch-action: none;
   z-index: 4;
+}
+
+.island .resizeHandle {
+  top: 8px;
+  bottom: 8px;
+}
+
+.resizeHandle::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 2px;
+  bottom: 0;
+  width: 2px;
   background: transparent;
   transition: background 0.15s ease;
 }
 
-.resizeHandle:hover,
-.resizeHandle:active {
+.resizeHandle:hover::after,
+.resizeHandle:active::after {
   background: var(--ark-selection-border);
 }
 

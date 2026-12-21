@@ -2,3 +2,8 @@
   width: 32px;
   height: 32px;
 }
+
+.logo.small {
+  width: 24px;
+  height: 24px;
+}

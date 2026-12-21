@@ -36,7 +36,7 @@
   border-radius: 6px;
   color: var(--ark-text-secondary);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--ark-font-size);
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
@@ -59,4 +59,8 @@
 
 .itemActive {
   color: var(--ark-text);
+}
+
+.small .item {
+  height: 22px;
 }

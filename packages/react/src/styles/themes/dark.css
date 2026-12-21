@@ -1,5 +1,7 @@
-/* Dark theme. Activate by setting `data-theme="dark"` on the root element. */
-:root[data-theme='dark'] {
+/* Dark theme. Activate by setting `data-theme="dark"` on the root element,
+   or on any subtree to scope the dark palette (e.g. always-dark panels). */
+:root[data-theme='dark'],
+[data-theme='dark'] {
   /* Surface */
   --ark-border: #26262b;
   --ark-text: #f4f4f5;
@@ -15,8 +17,17 @@
 
   /* List */
   --ark-list-bg: #17171b;
+  --ark-list-border: #1f1f24;
   --ark-list-header-color: var(--ark-text-secondary);
   --ark-list-row-hover: #f0f0f012;
   --ark-list-row-selected: var(--ark-list-bg);
   --ark-list-row-selected-text: var(--ark-text);
+
+  /* Button */
+  --ark-button-bg: rgba(255, 255, 255, 0.06);
+  --ark-button-bg-hover: rgba(255, 255, 255, 0.12);
+  --ark-button-border: rgba(255, 255, 255, .12);
+  --ark-button-border-hover: rgba(255, 255, 255, .22);
+  --ark-button-color: var(--ark-text-secondary);
+  --ark-button-color-hover: var(--ark-text);
 }

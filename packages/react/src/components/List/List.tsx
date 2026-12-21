@@ -5,6 +5,7 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } f
 import { CollapseIcon } from '@/components/icons/index.ts'
 
 import styles from './List.module.css'
+import { cx } from '@/utils/classNames.ts'
 
 export type ListItemId = string | number
 
@@ -35,6 +36,7 @@ export interface ListProps<T> {
    * simple mode it is rendered in normal document flow.
    */
   renderItem: (item: T, index: number, meta: ListRenderMeta) => ReactNode
+  variant?: 'island' | 'default'
   title?: ReactNode
   /** Extra actions rendered in the header (for example an "add" button). */
   headerActions?: ReactNode
@@ -94,6 +96,7 @@ export function List<T>({
   renderItem,
   title,
   headerActions,
+  variant = 'default',
   collapsible = false,
   collapsed = false,
   onCollapse,
@@ -211,63 +214,65 @@ export function List<T>({
   return (
     <div
       ref={listRef}
-      className={`${styles.list} ${className ?? ''}`}
+      className={`${styles.list} ${className ?? ''} ${cx(variant === 'island' && styles.island)}`}
       style={width !== null ? { width: `${width}px`, minWidth: `${width}px` } : undefined}
     >
-      {(title !== undefined || headerActions !== undefined || collapsible) && (
-        <div className={styles.header}>
-          {title !== undefined && <span>{title}</span>}
-          {(headerActions !== undefined || collapsible) && (
-            <div className={styles.headerActions}>
-              {headerActions}
-              {collapsible && (
-                <button
-                  className={styles.headerAction}
-                  type="button"
-                  title="Collapse list"
-                  aria-label="Collapse list"
-                  onClick={onCollapse}
-                >
-                  {collapseIcon ?? <CollapseIcon />}
-                </button>
-              )}
-            </div>
+      <div className={styles.content}>
+        {(title !== undefined || headerActions !== undefined || collapsible) && (
+          <div className={styles.header}>
+            {title !== undefined && <span>{title}</span>}
+            {(headerActions !== undefined || collapsible) && (
+              <div className={styles.headerActions}>
+                {headerActions}
+                {collapsible && (
+                  <button
+                    className={styles.headerAction}
+                    type="button"
+                    title="Collapse list"
+                    aria-label="Collapse list"
+                    onClick={onCollapse}
+                  >
+                    {collapseIcon ?? <CollapseIcon />}
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+        <div
+          ref={scrollRef}
+          className={styles.rows}
+          onScroll={handleScroll}
+        >
+          {virtualized ? (
+            <>
+              <div
+                className={styles.rowsContent}
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  top: 0,
+                  minWidth: '1px',
+                  height: totalHeight,
+                }}
+              />
+              <div
+                style={{
+                  position: 'sticky',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: '100%',
+                  zIndex: 1,
+                }}
+              >
+                {renderRows()}
+              </div>
+            </>
+          ) : (
+            renderRows()
           )}
         </div>
-      )}
-      <div
-        ref={scrollRef}
-        className={styles.rows}
-        onScroll={handleScroll}
-      >
-        {virtualized ? (
-          <>
-            <div
-              className={styles.rowsContent}
-              style={{
-                position: 'absolute',
-                left: 0,
-                top: 0,
-                minWidth: '1px',
-                height: totalHeight,
-              }}
-            />
-            <div
-              style={{
-                position: 'sticky',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-                zIndex: 1,
-              }}
-            >
-              {renderRows()}
-            </div>
-          </>
-        ) : (
-          renderRows()
-        )}
       </div>
       <div
         className={styles.resizeHandle}

@@ -1,5 +1,7 @@
 /* Default (light) theme */
 :root {
+  --ark-font-size: 12px;
+
   /* Surface */
   --ark-border: #e8e8ea;
   --ark-text: #18181b;
@@ -15,6 +17,7 @@
 
   /* List */
   --ark-list-bg: #f6f6f7;
+  --ark-list-border: #f2f2f2;
   --ark-list-header-color: var(--ark-text-secondary);
   --ark-list-row-hover: rgba(0, 0, 0, 0.045);
   --ark-list-row-selected: var(--ark-list-bg);
@@ -25,4 +28,12 @@
   --ark-row-height: 36px;
   --ark-header-height: 48px;
   --ark-task-list-width: 250px;
+
+  /* Button */
+  --ark-button-bg: var(--ark-surface);
+  --ark-button-bg-hover: var(--ark-muted);
+  --ark-button-border: var(--ark-border);
+  --ark-button-border-hover: #d4d4d8;
+  --ark-button-color: var(--ark-text-secondary);
+  --ark-button-color-hover: var(--ark-text);
 }

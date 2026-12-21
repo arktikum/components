@@ -12,6 +12,7 @@ export function FloatingToolbar({ className, children, ...props }: FloatingToolb
   return (
     <div
       className={cx(styles.floatingToolbar, className)}
+      data-theme="dark"
       {...props}
     >
       {children}
