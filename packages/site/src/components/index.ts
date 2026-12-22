@@ -10,12 +10,6 @@ export type { HeaderProps } from './Header/index.ts'
 export { Layout } from './Layout/index.ts'
 export type { LayoutProps } from './Layout/index.ts'
 
-export { Logo } from './Logo/index.ts'
-export type { LogoProps } from './Logo/index.ts'
-
-export { Select } from './Select/index.ts'
-export type { SelectProps } from './Select/index.ts'
-
 export { Title } from './Title/index.ts'
 export type { TitleProps } from './Title/index.ts'
 

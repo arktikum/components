@@ -1,6 +1,6 @@
 {
   "name": "@arktikum/components-site",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "description": "Reusable React UI components for building playgrounds.",
   "keywords": [
     "playground",
@@ -43,6 +43,9 @@
   ],
   "publishConfig": {
     "access": "public"
+  },
+  "dependencies": {
+    "@arktikum/components-react": "workspace:*"
   },
   "peerDependencies": {
     "react": ">=18.0.0",

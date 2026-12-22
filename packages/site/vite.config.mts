@@ -13,7 +13,7 @@ function copyIcons() {
     closeBundle() {
       const iconDir = resolve(process.cwd(), 'dist/icons')
       mkdirSync(iconDir, { recursive: true })
-      copyFileSync(resolve(process.cwd(), 'src/components/Logo/arkticum.svg'), resolve(iconDir, 'arkticum.svg'))
+      copyFileSync(resolve(process.cwd(), '../react/src/components/Logo/arkticum.svg'), resolve(iconDir, 'arkticum.svg'))
     },
   }
 }

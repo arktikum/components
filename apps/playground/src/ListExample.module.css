@@ -2,31 +2,6 @@
   flex: none;
 }
 
-.addButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  background: none;
-  border: none;
-  border-radius: 4px;
-  color: var(--ark-icon-color);
-  cursor: pointer;
-  font: inherit;
-  font-size: 16px;
-  line-height: 1;
-  transition:
-    background 0.12s ease,
-    color 0.12s ease;
-}
-
-.addButton:hover {
-  background: var(--ark-list-row-hover);
-  color: var(--ark-text);
-}
-
 .expandButton {
   display: flex;
   align-items: center;

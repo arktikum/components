@@ -1,4 +1,4 @@
-import { Button, Switcher, SwitcherItem } from '@arktikum/components-react'
+import { Button, IconButton, Select, Switcher, SwitcherItem } from '@arktikum/components-react'
 import {
   Body,
   Favicon,
@@ -10,7 +10,6 @@ import {
   FloatingToolbarSection,
   Header,
   Layout,
-  Select,
 } from '@arktikum/components-site'
 import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from 'react'
 
@@ -101,6 +100,12 @@ export function App() {
             </Button>
             <Button>Apply</Button>
             <Button variant="link">Go to</Button>
+            <IconButton
+              onClick={toggleTheme}
+              title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+            >
+              {theme === 'light' ? '☾' : '☀'}
+            </IconButton>
           </>
         }
       />

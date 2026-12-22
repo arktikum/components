@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
-import { Logo } from '@/components/Logo/index.ts'
+import { Logo } from '@arktikum/components-react'
+
 import { Title } from '@/components/Title/index.ts'
 
 import styles from './Header.module.css'

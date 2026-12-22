@@ -1,10 +1,19 @@
 export { Button } from './Button/index.ts'
 export type { ButtonProps } from './Button/index.ts'
 
+export { IconButton } from './IconButton/index.ts'
+export type { IconButtonProps } from './IconButton/index.ts'
+
 export { List, ListItem } from './List/index.ts'
 export type { DropIndicator, ListItemId, ListItemProps, ListProps, ListRenderMeta } from './List/index.ts'
 
 export { ChevronIcon, CollapseIcon, ExpandIcon } from './icons/index.ts'
+
+export { Logo, arktikumLogo } from './Logo/index.ts'
+export type { LogoProps } from './Logo/index.ts'
+
+export { Select } from './Select/index.ts'
+export type { SelectProps } from './Select/index.ts'
 
 export { Separator, SeparatorSpaceMap } from './Separator/index.ts'
 export type { SeparatorProps, SeparatorSpace, SeparatorVariant } from './Separator/index.ts'

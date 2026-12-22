@@ -149,6 +149,10 @@ importers:
         version: 4.5.4(@types/node@24.5.0)(rollup@4.71.1)(typescript@5.8.3)(vite@7.1.5(@types/node@24.5.0)(yaml@2.9.1))
 
   packages/site:
+    dependencies:
+      '@arktikum/components-react':
+        specifier: workspace:*
+        version: link:../react
     devDependencies:
       '@types/node':
         specifier: 'catalog:'

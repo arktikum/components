@@ -2,10 +2,11 @@ import type { ReactNode, UIEvent } from 'react'
 
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
+import { IconButton } from '@/components/IconButton/index.ts'
 import { CollapseIcon } from '@/components/icons/index.ts'
+import { cx } from '@/utils/classNames.ts'
 
 import styles from './List.module.css'
-import { cx } from '@/utils/classNames.ts'
 
 export type ListItemId = string | number
 
@@ -225,15 +226,13 @@ export function List<T>({
               <div className={styles.headerActions}>
                 {headerActions}
                 {collapsible && (
-                  <button
-                    className={styles.headerAction}
-                    type="button"
+                  <IconButton
                     title="Collapse list"
                     aria-label="Collapse list"
                     onClick={onCollapse}
                   >
                     {collapseIcon ?? <CollapseIcon />}
-                  </button>
+                  </IconButton>
                 )}
               </div>
             )}

@@ -1,4 +1,4 @@
-import { ExpandIcon, List, ListItem, type ListItemId } from '@arktikum/components-react'
+import { ExpandIcon, IconButton, List, ListItem, type ListItemId } from '@arktikum/components-react'
 import { useCallback, useState } from 'react'
 
 import styles from './ListExample.module.css'
@@ -60,14 +60,12 @@ export function ListExample() {
       variant="island"
       onCollapse={handleCollapse}
       headerActions={
-        <button
-          className={styles.addButton}
-          type="button"
+        <IconButton
           onClick={handleAdd}
           title="Add task"
         >
           ＋
-        </button>
+        </IconButton>
       }
       items={tasks}
       getItemId={(task) => task.id}

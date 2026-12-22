@@ -5,18 +5,20 @@ Reusable React UI components for building playgrounds.
 ## Usage
 
 ```tsx
-import { Header, Layout, Select, FloatingToolbar } from '@arktikum/components-site'
+import { Header, Layout, FloatingToolbar } from '@arktikum/components-site'
+import '@arktikum/components-react/styles.css'
 import '@arktikum/components-site/styles.css'
 ```
 
+`Header` renders `Logo` from `@arktikum/components-react`, so that package's styles are required too.
+
 ## Components
 
-- `Select`
 - `Layout` — full-height app shell
 - `Body` — fills the remaining layout height
 - `Favicon` — sets the page favicon (defaults to the Arktikum mark)
 - `Header` — configurable header with `title`, `logo`, `githubLink` and `toolbar` props
-- `Logo`, `Title` — header building blocks
+- `Title` — header building block
 - `FloatingToolbar` and its layout pieces (`FloatingToolbarSection`, `FloatingToolbarDivider`, `FloatingToolbarField`, `FloatingToolbarFieldValue`, `FloatingToolbarIconGroup`)
 
 ## Assets
