@@ -5,5 +5,6 @@
   height: 100%;
   background: var(--pg-bg);
   color: var(--pg-text);
+  font-size: var(--pg-font-size);
   transition: background 0.2s ease, color 0.2s ease;
 }

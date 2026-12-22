@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   height: var(--ark-row-height);
-  padding: 2px 8px;
+  padding: 3px 8px;
   cursor: pointer;
   color: var(--ark-text-secondary);
 }
@@ -15,15 +15,22 @@
   min-width: 0;
   padding: 0 8px;
   border-radius: var(--ark-radius);
-  transition: background 0.08s ease;
 }
 
 .row:hover .content {
   background: var(--ark-list-row-hover);
 }
 
+.row:hover .name {
+  color: var(--ark-list-row-selected-text);
+}
+
 .row.selected .content {
   background: var(--ark-list-row-selected);
+}
+
+.row.selected .name {
+  color: var(--ark-list-row-selected-text);
 }
 
 .row.selected .expandButton {
@@ -38,29 +45,29 @@
   box-shadow: inset 0 -2px 0 var(--ark-selection-border);
 }
 
-.expandButton {
+button.expandButton {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 20px;
   height: 20px;
   margin-right: 4px;
-  background: none;
+  background: transparent;
   border: none;
   cursor: pointer;
   color: var(--ark-icon-color);
   transition: color 0.15s ease;
 }
 
-.expandButton:hover {
+button.expandButton:hover {
   color: var(--ark-icon-color-hover);
 }
 
-.expandButton.collapsed {
+button.expandButton.collapsed {
   transform: rotate(-90deg);
 }
 
-.expandButton.hidden {
+button.expandButton.hidden {
   visibility: hidden;
 }
 
@@ -75,11 +82,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   user-select: none;
-}
-
-.name.selected {
-  color: var(--ark-list-row-selected-text);
-  font-weight: 500;
 }
 
 .editInput {

@@ -5,6 +5,10 @@
 }
 
 :root {
+  --pg-font-size: 13px;
+}
+
+:root {
   --pg-bg: #ffffff;
   --pg-surface: #ffffff;
   --pg-border: #f3f3f3;

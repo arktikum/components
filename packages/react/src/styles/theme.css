@@ -19,7 +19,7 @@
   --ark-list-border: #f2f2f2;
   --ark-list-header-color: var(--ark-text-secondary);
   --ark-list-row-hover: rgba(0, 0, 0, 0.045);
-  --ark-list-row-selected: var(--ark-list-bg);
+  --ark-list-row-selected: var(--ark-list-row-hover);
   --ark-list-row-selected-text: var(--ark-text);
 
   /* Layout */
