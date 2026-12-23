@@ -2,6 +2,7 @@ import {
   Button,
   CriticalPathIcon,
   CriticalPathOutlineIcon,
+  GroupButton,
   IconButton,
   Select,
   Switcher,
@@ -14,7 +15,6 @@ import {
   FloatingToolbarDivider,
   FloatingToolbarField,
   FloatingToolbarFieldValue,
-  FloatingToolbarIconGroup,
   FloatingToolbarSection,
   Header,
   Layout,
@@ -112,20 +112,22 @@ export function App() {
                 </SwitcherItem>
               ))}
             </Switcher>
-            <Button
-              variant="icon"
-              onClick={handleZoomOut}
-              title="Zoom out"
-            >
-              −
-            </Button>
-            <Button
-              variant="icon"
-              onClick={handleZoomIn}
-              title="Zoom in"
-            >
-              +
-            </Button>
+            <GroupButton aria-label="Zoom">
+              <Button
+                variant="icon"
+                onClick={handleZoomOut}
+                title="Zoom out"
+              >
+                −
+              </Button>
+              <Button
+                variant="icon"
+                onClick={handleZoomIn}
+                title="Zoom in"
+              >
+                +
+              </Button>
+            </GroupButton>
             <Button>Apply</Button>
             <Select
               value={headerUnit}
@@ -237,7 +239,7 @@ export function App() {
 
           <FloatingToolbarSection>
             <FloatingToolbarField label="Zoom:">
-              <FloatingToolbarIconGroup>
+              <GroupButton aria-label="Zoom">
                 <Button
                   variant="icon"
                   onClick={handleZoomOut}
@@ -252,7 +254,7 @@ export function App() {
                 >
                   +
                 </Button>
-              </FloatingToolbarIconGroup>
+              </GroupButton>
             </FloatingToolbarField>
 
             <FloatingToolbarField label="Scale:">

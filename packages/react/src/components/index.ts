@@ -1,6 +1,9 @@
 export { Button } from './Button/index.ts'
 export type { ButtonProps } from './Button/index.ts'
 
+export { GroupButton } from './GroupButton/index.ts'
+export type { GroupButtonProps } from './GroupButton/index.ts'
+
 export { IconButton } from './IconButton/index.ts'
 export type { IconButtonProps } from './IconButton/index.ts'
 

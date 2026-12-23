@@ -38,4 +38,5 @@
 
   /* Separator */
   --ark-separator: var(--ark-button-border);
+  --ark-separator-bold: var(--ark-button-border-hover);
 }

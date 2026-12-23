@@ -14,9 +14,7 @@ export type SelectWidth = 'default' | 'fullWidth' | 'fitContent' | number
 
 export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   width?: SelectWidth
-  /** Draws a line between the selected value and the chevron */
   divider?: boolean
-  /** Shown instead of the selected option's text; the option list is not affected */
   selectedLabel?: ReactNode
 }
 

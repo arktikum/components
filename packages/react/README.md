@@ -5,13 +5,14 @@ Reusable React UI components for Arktikum.
 ## Usage
 
 ```tsx
-import { Button, IconButton, LinkIcon, List, ListItem, Logo, Select, Separator, Switcher, SwitcherItem } from '@arktikum/components-react'
+import { Button, GroupButton, IconButton, LinkIcon, List, ListItem, Logo, Select, Separator, Switcher, SwitcherItem } from '@arktikum/components-react'
 import '@arktikum/components-react/styles.css'
 ```
 
 ## Components
 
 - `Button` — link and icon button variants
+- `GroupButton` — joins several `Button`s under one border with dividers between them (pass `aria-label`)
 - `IconButton` — compact borderless button for a single icon (pass `aria-label` or `title`); set `checked` to use it as a toggle
 - `LinkIcon` — link wrapping a single icon, opens in a new tab by default (pass `aria-label` or `title`)
 - `Switcher`, `SwitcherItem` — shadcn-style tab list (no content) with a sliding active background
