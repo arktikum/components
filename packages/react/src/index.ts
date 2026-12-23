@@ -4,6 +4,9 @@ import '@/styles/themes/dark.css'
 export { Button } from '@/components/Button/index.ts'
 export type { ButtonProps } from '@/components/Button/index.ts'
 
+export { EmptyPlaceholder } from '@/components/EmptyPlaceholder/index.ts'
+export type { EmptyPlaceholderProps } from '@/components/EmptyPlaceholder/index.ts'
+
 export { GroupButton } from '@/components/GroupButton/index.ts'
 export type { GroupButtonProps } from '@/components/GroupButton/index.ts'
 

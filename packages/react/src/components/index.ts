@@ -1,6 +1,9 @@
 export { Button } from './Button/index.ts'
 export type { ButtonProps } from './Button/index.ts'
 
+export { EmptyPlaceholder } from './EmptyPlaceholder/index.ts'
+export type { EmptyPlaceholderProps } from './EmptyPlaceholder/index.ts'
+
 export { GroupButton } from './GroupButton/index.ts'
 export type { GroupButtonProps } from './GroupButton/index.ts'
 

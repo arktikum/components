@@ -5,18 +5,19 @@ Reusable React UI components for Arktikum.
 ## Usage
 
 ```tsx
-import { Button, GroupButton, IconButton, LinkIcon, List, ListItem, Logo, Select, Separator, Switcher, SwitcherItem } from '@arktikum/components-react'
+import { Button, EmptyPlaceholder, GroupButton, IconButton, LinkIcon, List, ListItem, Logo, Select, Separator, Switcher, SwitcherItem } from '@arktikum/components-react'
 import '@arktikum/components-react/styles.css'
 ```
 
 ## Components
 
 - `Button` — link and icon button variants
+- `EmptyPlaceholder` — message centered in its container, with an optional `title`
 - `GroupButton` — joins several `Button`s under one border with dividers between them (pass `aria-label`)
 - `IconButton` — compact borderless button for a single icon (pass `aria-label` or `title`); set `checked` to use it as a toggle
 - `LinkIcon` — link wrapping a single icon, opens in a new tab by default (pass `aria-label` or `title`)
 - `Switcher`, `SwitcherItem` — shadcn-style tab list (no content) with a sliding active background
-- `List` — generic list shell with a header, scroll container, resizable width and optional collapse button
+- `List` — generic list shell with a header, scroll container, resizable width and optional collapse button; `emptyPlaceholder` is shown when there are no items
 - `ListItem` — presentational list row with selection, editing, drag-and-drop and expand/collapse support
 - `Logo` — logo image in two sizes (defaults to the Arktikum mark, also exported as `arktikumLogo`)
 - `Select` — styled native select; `width`: `'default'`, `'fullWidth'`, `'fitContent'` or a number in px; `divider` separates the value from the chevron; `selectedLabel` replaces the displayed value (e.g. a short form)

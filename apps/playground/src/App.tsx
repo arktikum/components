@@ -190,7 +190,14 @@ export function App() {
 
       <Body>
         <div className={styles.content}>
-          <ListExample />
+          {view === 'grid' ? (
+            <ListExample
+              key="empty"
+              initialTasks={[]}
+            />
+          ) : (
+            <ListExample key="tasks" />
+          )}
           <div
             className={styles.stage}
             role="img"

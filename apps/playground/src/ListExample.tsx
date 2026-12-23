@@ -1,4 +1,4 @@
-import { ExpandIcon, IconButton, List, ListItem, type ListItemId } from '@arktikum/components-react'
+import { EmptyPlaceholder, ExpandIcon, IconButton, List, ListItem, type ListItemId } from '@arktikum/components-react'
 import { useCallback, useState } from 'react'
 
 import styles from './ListExample.module.css'
@@ -18,8 +18,12 @@ const INITIAL_TASKS: Task[] = [
 
 const noop = () => {}
 
-export function ListExample() {
-  const [tasks, setTasks] = useState(INITIAL_TASKS)
+interface ListExampleProps {
+  initialTasks?: Task[]
+}
+
+export function ListExample({ initialTasks = INITIAL_TASKS }: ListExampleProps) {
+  const [tasks, setTasks] = useState(initialTasks)
   const [selectedId, setSelectedId] = useState<ListItemId | null>(null)
   const [collapsed, setCollapsed] = useState(false)
 
@@ -68,6 +72,9 @@ export function ListExample() {
         </IconButton>
       }
       items={tasks}
+      emptyPlaceholder={
+        <EmptyPlaceholder title="No tasks">Create .md files in the project folder to see tasks</EmptyPlaceholder>
+      }
       getItemId={(task) => task.id}
       renderItem={(task) => (
         <ListItem

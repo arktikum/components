@@ -37,6 +37,8 @@ export interface ListProps<T> {
    * simple mode it is rendered in normal document flow.
    */
   renderItem: (item: T, index: number, meta: ListRenderMeta) => ReactNode
+  /** Rendered in place of the rows when `items` is empty (for example an `EmptyPlaceholder`). */
+  emptyPlaceholder?: ReactNode
   variant?: 'island' | 'default'
   title?: ReactNode
   /** Extra actions rendered in the header (for example an "add" button). */
@@ -95,6 +97,7 @@ export function List<T>({
   items,
   getItemId,
   renderItem,
+  emptyPlaceholder,
   title,
   headerActions,
   variant = 'default',
@@ -208,6 +211,8 @@ export function List<T>({
       )
     })
 
+  const showEmptyPlaceholder = items.length === 0 && emptyPlaceholder !== undefined
+
   if (collapsible && collapsed) {
     return null
   }
@@ -243,7 +248,9 @@ export function List<T>({
           className={styles.rows}
           onScroll={handleScroll}
         >
-          {virtualized ? (
+          {showEmptyPlaceholder ? (
+            emptyPlaceholder
+          ) : virtualized ? (
             <>
               <div
                 className={styles.rowsContent}
