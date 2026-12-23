@@ -18,6 +18,6 @@ import '@arktikum/components-react/styles.css'
 - `List` — generic list shell with a header, scroll container, resizable width and optional collapse button
 - `ListItem` — presentational list row with selection, editing, drag-and-drop and expand/collapse support
 - `Logo` — logo image in two sizes (defaults to the Arktikum mark, also exported as `arktikumLogo`)
-- `Select` — styled native select
+- `Select` — styled native select; `width`: `'default'`, `'fullWidth'`, `'fitContent'` or a number in px; `divider` separates the value from the chevron; `selectedLabel` replaces the displayed value (e.g. a short form)
 - `Separator` — inline vertical separator; `spaceLeft` and `spaceRight` take `SMALL`, `MEDIUM`, `LARGE` or a number of pixels
 - `ChevronIcon`, `CollapseIcon`, `CriticalPathIcon`, `CriticalPathOutlineIcon`, `ExpandIcon`, `GitHubIcon` — small inline SVG icons

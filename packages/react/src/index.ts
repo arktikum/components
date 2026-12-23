@@ -26,7 +26,7 @@ export { Logo, arktikumLogo } from '@/components/Logo/index.ts'
 export type { LogoProps } from '@/components/Logo/index.ts'
 
 export { Select } from '@/components/Select/index.ts'
-export type { SelectProps } from '@/components/Select/index.ts'
+export type { SelectProps, SelectWidth } from '@/components/Select/index.ts'
 
 export { Separator, SeparatorSpaceMap } from '@/components/Separator/index.ts'
 export type { SeparatorProps, SeparatorSpace, SeparatorVariant } from '@/components/Separator/index.ts'

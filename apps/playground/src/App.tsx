@@ -29,6 +29,13 @@ import '@arktikum/components-site/styles.css'
 
 const SAMPLE_SIZES = [10, 100, 1_000, 10_000, 100_000, 1_000_000] as const
 const TIME_UNITS = ['hour', 'day', 'week', 'month', 'quarter', 'year'] as const
+const HEADER_UNITS = [
+  { value: 'day', label: 'Day' },
+  { value: 'hour', label: 'Hours' },
+  { value: 'week', label: 'Week' },
+  { value: 'month', label: 'Month' },
+  { value: 'year', label: 'Year' },
+] as const
 const VIEWS = ['gantt', 'grid', 'timeline'] as const
 const ZOOM_MIN = 5
 const ZOOM_MAX = 200
@@ -38,6 +45,7 @@ export function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
   const [zoom, setZoom] = useState(30)
   const [scale, setScale] = useState('day')
+  const [headerUnit, setHeaderUnit] = useState('day')
   const [view, setView] = useState('gantt')
   const [showCriticalPath, setShowCriticalPath] = useState(false)
 
@@ -51,6 +59,10 @@ export function App() {
 
   const handleScaleChange = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
     setScale(event.target.value)
+  }, [])
+
+  const handleHeaderUnitChange = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
+    setHeaderUnit(event.target.value)
   }, [])
 
   const handleZoomIn = useCallback(() => {
@@ -68,6 +80,8 @@ export function App() {
   const toggleCriticalPath = useCallback(() => {
     setShowCriticalPath((current) => !current)
   }, [])
+
+  const headerUnitShortLabel = HEADER_UNITS.find(({ value }) => value === headerUnit)?.label.charAt(0)
 
   const summary = useMemo(
     () =>
@@ -113,6 +127,40 @@ export function App() {
               +
             </Button>
             <Button>Apply</Button>
+            <Select
+              value={headerUnit}
+              width="fitContent"
+              onChange={handleHeaderUnitChange}
+              aria-label="Unit"
+              title="Unit"
+            >
+              {HEADER_UNITS.map(({ value, label }) => (
+                <option
+                  key={value}
+                  value={value}
+                >
+                  {label}
+                </option>
+              ))}
+            </Select>
+            <Select
+              value={headerUnit}
+              width="fitContent"
+              divider
+              selectedLabel={headerUnitShortLabel}
+              onChange={handleHeaderUnitChange}
+              aria-label="Unit (short label)"
+              title="Unit (short label)"
+            >
+              {HEADER_UNITS.map(({ value, label }) => (
+                <option
+                  key={value}
+                  value={value}
+                >
+                  {label}
+                </option>
+              ))}
+            </Select>
             <Button variant="link">Go to</Button>
             <IconButton
               onClick={toggleCriticalPath}
