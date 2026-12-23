@@ -1,0 +1,10 @@
+a.linkIcon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ark-text-secondary);
+  transition: color 0.2s ease;
+}
+
+a.linkIcon:hover {
+  color: var(--ark-text);
+}

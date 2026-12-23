@@ -1,3 +1,6 @@
 export { ChevronIcon } from './ChevronIcon.tsx'
 export { CollapseIcon } from './CollapseIcon.tsx'
+export { CriticalPathIcon } from './CriticalPathIcon.tsx'
+export { CriticalPathOutlineIcon } from './CriticalPathOutlineIcon.tsx'
 export { ExpandIcon } from './ExpandIcon.tsx'
+export { GitHubIcon } from './GitHubIcon.tsx'

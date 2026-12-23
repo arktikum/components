@@ -5,18 +5,19 @@ Reusable React UI components for Arktikum.
 ## Usage
 
 ```tsx
-import { Button, IconButton, List, ListItem, Logo, Select, Separator, Switcher, SwitcherItem } from '@arktikum/components-react'
+import { Button, IconButton, LinkIcon, List, ListItem, Logo, Select, Separator, Switcher, SwitcherItem } from '@arktikum/components-react'
 import '@arktikum/components-react/styles.css'
 ```
 
 ## Components
 
 - `Button` — link and icon button variants
-- `IconButton` — compact borderless button for a single icon (pass `aria-label` or `title`)
+- `IconButton` — compact borderless button for a single icon (pass `aria-label` or `title`); set `checked` to use it as a toggle
+- `LinkIcon` — link wrapping a single icon, opens in a new tab by default (pass `aria-label` or `title`)
 - `Switcher`, `SwitcherItem` — shadcn-style tab list (no content) with a sliding active background
 - `List` — generic list shell with a header, scroll container, resizable width and optional collapse button
 - `ListItem` — presentational list row with selection, editing, drag-and-drop and expand/collapse support
 - `Logo` — logo image in two sizes (defaults to the Arktikum mark, also exported as `arktikumLogo`)
 - `Select` — styled native select
-- `Separator` — inline vertical separator
-- `ChevronIcon`, `CollapseIcon`, `ExpandIcon` — small inline SVG icons
+- `Separator` — inline vertical separator; `spaceLeft` and `spaceRight` take `SMALL`, `MEDIUM`, `LARGE` or a number of pixels
+- `ChevronIcon`, `CollapseIcon`, `CriticalPathIcon`, `CriticalPathOutlineIcon`, `ExpandIcon`, `GitHubIcon` — small inline SVG icons

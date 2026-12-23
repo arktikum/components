@@ -4,10 +4,20 @@ export type { ButtonProps } from './Button/index.ts'
 export { IconButton } from './IconButton/index.ts'
 export type { IconButtonProps } from './IconButton/index.ts'
 
+export { LinkIcon } from './LinkIcon/index.ts'
+export type { LinkIconProps } from './LinkIcon/index.ts'
+
 export { List, ListItem } from './List/index.ts'
 export type { DropIndicator, ListItemId, ListItemProps, ListProps, ListRenderMeta } from './List/index.ts'
 
-export { ChevronIcon, CollapseIcon, ExpandIcon } from './icons/index.ts'
+export {
+  ChevronIcon,
+  CollapseIcon,
+  CriticalPathIcon,
+  CriticalPathOutlineIcon,
+  ExpandIcon,
+  GitHubIcon,
+} from './icons/index.ts'
 
 export { Logo, arktikumLogo } from './Logo/index.ts'
 export type { LogoProps } from './Logo/index.ts'

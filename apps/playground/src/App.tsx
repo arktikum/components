@@ -1,4 +1,12 @@
-import { Button, IconButton, Select, Switcher, SwitcherItem } from '@arktikum/components-react'
+import {
+  Button,
+  CriticalPathIcon,
+  CriticalPathOutlineIcon,
+  IconButton,
+  Select,
+  Switcher,
+  SwitcherItem,
+} from '@arktikum/components-react'
 import {
   Body,
   Favicon,
@@ -31,6 +39,7 @@ export function App() {
   const [zoom, setZoom] = useState(30)
   const [scale, setScale] = useState('day')
   const [view, setView] = useState('gantt')
+  const [showCriticalPath, setShowCriticalPath] = useState(false)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -56,9 +65,14 @@ export function App() {
     setTheme((current) => (current === 'light' ? 'dark' : 'light'))
   }, [])
 
+  const toggleCriticalPath = useCallback(() => {
+    setShowCriticalPath((current) => !current)
+  }, [])
+
   const summary = useMemo(
-    () => `${sampleSize.toLocaleString()} rows · ${zoom}px per unit · ${scale} · ${view}`,
-    [sampleSize, zoom, scale, view]
+    () =>
+      `${sampleSize.toLocaleString()} rows · ${zoom}px per unit · ${scale} · ${view} · critical path ${showCriticalPath ? 'on' : 'off'}`,
+    [sampleSize, zoom, scale, view, showCriticalPath]
   )
 
   return (
@@ -100,6 +114,20 @@ export function App() {
             </Button>
             <Button>Apply</Button>
             <Button variant="link">Go to</Button>
+            <IconButton
+              onClick={toggleCriticalPath}
+              checked={showCriticalPath}
+              title="Show critical path"
+            >
+              <CriticalPathIcon />
+            </IconButton>
+            <IconButton
+              onClick={toggleCriticalPath}
+              checked={showCriticalPath}
+              title="Show critical path"
+            >
+              <CriticalPathOutlineIcon />
+            </IconButton>
             <IconButton
               onClick={toggleTheme}
               title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}

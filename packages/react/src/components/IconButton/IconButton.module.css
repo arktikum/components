@@ -17,7 +17,11 @@ button.iconButton {
     color 0.12s ease;
 }
 
-button.iconButton:hover {
+button.iconButton:hover,
+button.iconButton.checked {
   background: var(--ark-list-row-hover);
+}
+
+button.iconButton:hover {
   color: var(--ark-text);
 }

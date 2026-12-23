@@ -10,7 +10,7 @@ import '@arktikum/components-react/styles.css'
 import '@arktikum/components-site/styles.css'
 ```
 
-`Header` renders `Logo` from `@arktikum/components-react`, so that package's styles are required too.
+`Header` renders `Logo`, `LinkIcon` and `GitHubIcon` from `@arktikum/components-react`, so that package's styles are required too.
 
 ## Components
 
