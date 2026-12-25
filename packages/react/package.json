@@ -1,6 +1,6 @@
 {
   "name": "@arktikum/components-react",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "Reusable React UI components for building list sidebars.",
   "keywords": [
     "icons",
