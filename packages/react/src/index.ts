@@ -19,6 +19,9 @@ export type { LinkIconProps } from '@/components/LinkIcon/index.ts'
 export { List, ListItem } from '@/components/List/index.ts'
 export type { DropIndicator, ListItemId, ListItemProps, ListProps, ListRenderMeta } from '@/components/List/index.ts'
 
+export { createHistory } from './history/history.ts'
+export type { IHistory, IHistoryAction, IWritableHistory } from './history/history.ts'
+
 export {
   ChevronIcon,
   CollapseIcon,
