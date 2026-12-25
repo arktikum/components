@@ -1,5 +1,5 @@
 import { EmptyPlaceholder, ExpandIcon, IconButton, List, ListItem, type ListItemId } from '@arktikum/components-react'
-import { useCallback, useState } from 'react'
+import { type MouseEvent, useCallback, useState } from 'react'
 
 import styles from './ListExample.module.css'
 
@@ -36,6 +36,11 @@ export function ListExample({ initialTasks = INITIAL_TASKS }: ListExampleProps) 
 
   const handleSelect = useCallback((id: ListItemId) => {
     setSelectedId(id)
+  }, [])
+
+  const handleNavigate = useCallback((id: ListItemId, e: MouseEvent) => {
+    e.stopPropagation()
+    window.location.hash = `task-${id}`
   }, [])
 
   const handleCollapse = useCallback(() => setCollapsed(true), [])
@@ -86,6 +91,7 @@ export function ListExample({ initialTasks = INITIAL_TASKS }: ListExampleProps) 
           isCollapsed={false}
           hasChildren={false}
           onClick={handleSelect}
+          onNavigate={handleNavigate}
           onToggleCollapse={noop}
           onCommitEdit={noop}
           onCancelEdit={noop}

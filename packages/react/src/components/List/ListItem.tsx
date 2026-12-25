@@ -21,6 +21,11 @@ export interface ListItemProps {
   dropPosition?: 'before' | 'after' | null
   children?: ReactNode
   onClick: (id: ListItemId, e: React.MouseEvent) => void
+  /**
+   * When provided, `name` is rendered as a link that calls this on click.
+   * The click also bubbles to `onClick`; call `e.stopPropagation()` to prevent it.
+   */
+  onNavigate?: (id: ListItemId, e: React.MouseEvent) => void
   onToggleCollapse: (id: ListItemId, e: React.MouseEvent) => void
   onCommitEdit: (id: ListItemId, value: string) => void
   onCancelEdit: (id: ListItemId) => void
@@ -44,6 +49,7 @@ export const ListItem = memo(function ListItem({
   dropPosition,
   children,
   onClick,
+  onNavigate,
   onToggleCollapse,
   onCommitEdit,
   onCancelEdit,
@@ -137,7 +143,20 @@ export const ListItem = memo(function ListItem({
           children
         ) : (
           <>
-            <span className={nameClasses.join(' ')}>{name}</span>
+            <span className={nameClasses.join(' ')}>
+              {onNavigate ? (
+                <button
+                  className={styles.nameLink}
+                  type="button"
+                  role="link"
+                  onClick={(e) => onNavigate(id, e)}
+                >
+                  {name}
+                </button>
+              ) : (
+                name
+              )}
+            </span>
             {icon}
           </>
         )}

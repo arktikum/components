@@ -84,6 +84,34 @@ button.expandButton.hidden {
   user-select: none;
 }
 
+button.nameLink {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+button.nameLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Inset so the outline isn't clipped by the overflow of .name */
+button.nameLink:focus-visible {
+  outline: 1px solid var(--ark-selection-border);
+  outline-offset: -1px;
+}
+
 .editInput {
   flex: 1;
   height: 24px;
