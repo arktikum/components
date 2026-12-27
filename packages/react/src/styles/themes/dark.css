@@ -30,4 +30,8 @@
   --ark-button-border-hover: rgba(255, 255, 255, .22);
   --ark-button-color: var(--ark-text-secondary);
   --ark-button-color-hover: var(--ark-text);
+
+  /* Checkbox */
+  --ark-checkbox-color: #85858f;
+  --ark-checkbox-check-color: var(--ark-list-bg);
 }

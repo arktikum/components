@@ -24,6 +24,8 @@ import {
 import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from 'react'
 
 import styles from './App.module.css'
+import { CheckboxExample } from './CheckboxExample.tsx'
+import { GridExample } from './GridExample.tsx'
 import { ListExample } from './ListExample.tsx'
 
 import '@arktikum/components-react/styles.css'
@@ -38,7 +40,7 @@ const HEADER_UNITS = [
   { value: 'month', label: 'Month' },
   { value: 'year', label: 'Year' },
 ] as const
-const VIEWS = ['gantt', 'grid', 'timeline'] as const
+const VIEWS = ['gantt', 'grid', 'timeline', 'calendar'] as const
 const ZOOM_MIN = 5
 const ZOOM_MAX = 200
 
@@ -203,21 +205,26 @@ export function App() {
 
       <Body>
         <div className={styles.content}>
-          {sidebarOpen && (
+          {sidebarOpen && view === 'calendar' && <CheckboxExample onCollapse={toggleSidebar} />}
+          {sidebarOpen && view !== 'calendar' && (
             <ListExample
               key={view === 'grid' ? 'empty' : 'tasks'}
               initialTasks={view === 'grid' ? [] : undefined}
               onCollapse={toggleSidebar}
             />
           )}
-          <div
-            className={styles.stage}
-            role="img"
-            aria-label="Gantt chart placeholder"
-          >
-            <p className={styles.stageTitle}>Gantt chart placeholder</p>
-            <p className={styles.stageMeta}>{summary}</p>
-          </div>
+          {view === 'grid' ? (
+            <GridExample />
+          ) : (
+            <div
+              className={styles.stage}
+              role="img"
+              aria-label="Gantt chart placeholder"
+            >
+              <p className={styles.stageTitle}>Gantt chart placeholder</p>
+              <p className={styles.stageMeta}>{summary}</p>
+            </div>
+          )}
         </div>
 
         <FloatingToolbar>

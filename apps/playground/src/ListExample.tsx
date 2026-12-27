@@ -1,17 +1,26 @@
-import { EmptyPlaceholder, IconButton, List, ListItem, type ListItemId } from '@arktikum/components-react'
+import { DotIndicator, EmptyPlaceholder, IconButton, List, ListItem, type ListItemId } from '@arktikum/components-react'
 import { type MouseEvent, useCallback, useState } from 'react'
 
 import styles from './ListExample.module.css'
 
+interface Category {
+  title: string
+  color: string
+}
+
 interface Task {
   id: number
   name: string
+  category?: Category
 }
 
+const DONE: Category = { title: 'Done', color: '#22c55e' }
+const IN_PROGRESS: Category = { title: 'In progress', color: '#8b5cf6' }
+
 const INITIAL_TASKS: Task[] = [
-  { id: 1, name: 'Research' },
-  { id: 2, name: 'Design' },
-  { id: 3, name: 'Implementation' },
+  { id: 1, name: 'Research', category: DONE },
+  { id: 2, name: 'Design', category: DONE },
+  { id: 3, name: 'Implementation', category: IN_PROGRESS },
   { id: 4, name: 'Review' },
   { id: 5, name: 'Release' },
 ]
@@ -68,6 +77,14 @@ export function ListExample({ initialTasks = INITIAL_TASKS, onCollapse }: ListEx
           id={task.id}
           level={0}
           name={task.name}
+          icon={
+            task.category && (
+              <DotIndicator
+                color={task.category.color}
+                title={task.category.title}
+              />
+            )
+          }
           isSelected={selectedId === task.id}
           isEditing={false}
           isCollapsed={false}

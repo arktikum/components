@@ -1,6 +1,15 @@
 export { Button } from './Button/index.ts'
 export type { ButtonProps } from './Button/index.ts'
 
+export { Checkbox } from './Checkbox/index.ts'
+export type { CheckboxProps } from './Checkbox/index.ts'
+
+export { ColorIndicator } from './ColorIndicator/index.ts'
+export type { ColorIndicatorProps } from './ColorIndicator/index.ts'
+
+export { DotIndicator } from './DotIndicator/index.ts'
+export type { DotIndicatorProps } from './DotIndicator/index.ts'
+
 export { EmptyPlaceholder } from './EmptyPlaceholder/index.ts'
 export type { EmptyPlaceholderProps } from './EmptyPlaceholder/index.ts'
 

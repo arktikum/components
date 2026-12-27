@@ -5,13 +5,16 @@ Reusable React UI components for Arktikum.
 ## Usage
 
 ```tsx
-import { Button, EmptyPlaceholder, GroupButton, IconButton, LinkIcon, List, ListItem, Logo, Select, Separator, Switcher, SwitcherItem } from '@arktikum/components-react'
+import { Button, Checkbox, ColorIndicator, DotIndicator, EmptyPlaceholder, GroupButton, IconButton, LinkIcon, List, ListItem, Logo, Select, Separator, Switcher, SwitcherItem } from '@arktikum/components-react'
 import '@arktikum/components-react/styles.css'
 ```
 
 ## Components
 
 - `Button` — link and icon button variants
+- `Checkbox` — native checkbox in the given `color`, `--ark-checkbox-color` of the theme by default; `children` are its label (without them pass `aria-label`); `indicatorColor` shows a `DotIndicator` at the right side
+- `ColorIndicator` — small two-tone circle in the given `color`
+- `DotIndicator` — small dot with a halo in the given `color`, e.g. to mark a category (pass `title`)
 - `EmptyPlaceholder` — message centered in its container, with an optional `title`
 - `GroupButton` — joins several `Button`s under one border with dividers between them (pass `aria-label`)
 - `IconButton` — compact borderless button for a single icon (pass `aria-label` or `title`); set `checked` to use it as a toggle

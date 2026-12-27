@@ -1,0 +1,10 @@
+.colorIndicator {
+  --color-indicator-light: color-mix(in srgb, var(--color-indicator-color) 55%, transparent);
+
+  display: inline-block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom right, var(--color-indicator-light) 50%, var(--color-indicator-color) 50%);
+}

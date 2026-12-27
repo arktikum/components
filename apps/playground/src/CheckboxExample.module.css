@@ -1,0 +1,31 @@
+.list {
+  flex: none;
+}
+
+.group {
+  padding: 4px 8px 12px;
+}
+
+.title {
+  padding: 4px 8px 6px;
+  color: var(--ark-text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.option {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--ark-radius);
+  color: var(--ark-text-secondary);
+  font-size: 13px;
+}
+
+.option:hover {
+  background: color-mix(in srgb, var(--ark-accent) 8%, transparent);
+  color: var(--ark-list-row-selected-text);
+}
+
+:global([data-theme='dark']) .option:hover {
+  background: color-mix(in srgb, var(--ark-accent) 18%, transparent);
+}

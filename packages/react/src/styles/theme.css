@@ -37,6 +37,10 @@
   --ark-button-color: var(--ark-text-secondary);
   --ark-button-color-hover: var(--ark-text);
 
+  /* Checkbox */
+  --ark-checkbox-color: #404040;
+  --ark-checkbox-check-color: #ffffff;
+
   /* Separator */
   --ark-separator: var(--ark-button-border);
   --ark-separator-bold: var(--ark-button-border-hover);

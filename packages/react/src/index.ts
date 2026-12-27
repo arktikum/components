@@ -4,6 +4,15 @@ import '@/styles/themes/dark.css'
 export { Button } from '@/components/Button/index.ts'
 export type { ButtonProps } from '@/components/Button/index.ts'
 
+export { Checkbox } from '@/components/Checkbox/index.ts'
+export type { CheckboxProps } from '@/components/Checkbox/index.ts'
+
+export { ColorIndicator } from '@/components/ColorIndicator/index.ts'
+export type { ColorIndicatorProps } from '@/components/ColorIndicator/index.ts'
+
+export { DotIndicator } from '@/components/DotIndicator/index.ts'
+export type { DotIndicatorProps } from '@/components/DotIndicator/index.ts'
+
 export { EmptyPlaceholder } from '@/components/EmptyPlaceholder/index.ts'
 export type { EmptyPlaceholderProps } from '@/components/EmptyPlaceholder/index.ts'
 
