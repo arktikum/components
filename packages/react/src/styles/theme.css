@@ -40,4 +40,18 @@
   /* Separator */
   --ark-separator: var(--ark-button-border);
   --ark-separator-bold: var(--ark-button-border-hover);
+
+  /* Motion */
+  --ark-duration-fast: 120ms;
+  --ark-duration-normal: 200ms;
+  --ark-duration-slow: 320ms;
+  --ark-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ark-duration-fast: 0ms;
+    --ark-duration-normal: 0ms;
+    --ark-duration-slow: 0ms;
+  }
 }

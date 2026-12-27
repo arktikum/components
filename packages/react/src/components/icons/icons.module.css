@@ -1,0 +1,44 @@
+.sidebarPanel {
+  transform: scaleX(0.3);
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform var(--ark-duration-normal) var(--ark-ease-out);
+}
+
+.sidebarPanelOpen {
+  transform: none;
+}
+
+.sunDisc,
+.sunRays {
+  transform-origin: 8px 8px;
+}
+
+.sunDisc {
+  transform: scale(0.55);
+  transition: transform var(--ark-duration-slow) var(--ark-ease-out);
+}
+
+.moon .sunDisc {
+  transform: none;
+}
+
+.sunRays {
+  transition:
+    opacity var(--ark-duration-normal) ease,
+    transform var(--ark-duration-slow) var(--ark-ease-out);
+}
+
+.moon .sunRays {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.5);
+}
+
+.moonShadow {
+  transform: translate(11px, -9px);
+  transition: transform var(--ark-duration-slow) var(--ark-ease-out);
+}
+
+.moon .moonShadow {
+  transform: translate(3.5px, -2.5px);
+}

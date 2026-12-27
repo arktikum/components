@@ -29,7 +29,10 @@ export {
   CriticalPathOutlineIcon,
   ExpandIcon,
   GitHubIcon,
+  SidebarIcon,
+  ThemeIcon,
 } from '@/components/icons/index.ts'
+export type { SidebarIconProps, ThemeIconProps } from '@/components/icons/index.ts'
 
 export { Logo, arktikumLogo } from '@/components/Logo/index.ts'
 export type { LogoProps } from '@/components/Logo/index.ts'

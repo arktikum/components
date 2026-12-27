@@ -5,8 +5,10 @@ import {
   GroupButton,
   IconButton,
   Select,
+  SidebarIcon,
   Switcher,
   SwitcherItem,
+  ThemeIcon,
 } from '@arktikum/components-react'
 import {
   Body,
@@ -48,6 +50,7 @@ export function App() {
   const [headerUnit, setHeaderUnit] = useState('day')
   const [view, setView] = useState('gantt')
   const [showCriticalPath, setShowCriticalPath] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(true)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -77,6 +80,10 @@ export function App() {
     setTheme((current) => (current === 'light' ? 'dark' : 'light'))
   }, [])
 
+  const toggleSidebar = useCallback(() => {
+    setSidebarOpen((current) => !current)
+  }, [])
+
   const toggleCriticalPath = useCallback(() => {
     setShowCriticalPath((current) => !current)
   }, [])
@@ -97,6 +104,12 @@ export function App() {
         githubLink="https://github.com/arktikum/site"
         toolbar={
           <>
+            <IconButton
+              onClick={toggleSidebar}
+              title={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
+            >
+              <SidebarIcon open={sidebarOpen} />
+            </IconButton>
             <Switcher
               value={view}
               size="small"
@@ -182,7 +195,7 @@ export function App() {
               onClick={toggleTheme}
               title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
             >
-              {theme === 'light' ? '☾' : '☀'}
+              <ThemeIcon variant={theme === 'light' ? 'moon' : 'sun'} />
             </IconButton>
           </>
         }
@@ -190,13 +203,12 @@ export function App() {
 
       <Body>
         <div className={styles.content}>
-          {view === 'grid' ? (
+          {sidebarOpen && (
             <ListExample
-              key="empty"
-              initialTasks={[]}
+              key={view === 'grid' ? 'empty' : 'tasks'}
+              initialTasks={view === 'grid' ? [] : undefined}
+              onCollapse={toggleSidebar}
             />
-          ) : (
-            <ListExample key="tasks" />
           )}
           <div
             className={styles.stage}
@@ -237,7 +249,7 @@ export function App() {
                 onClick={toggleTheme}
                 title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
               >
-                {theme === 'light' ? '☾' : '☀'}
+                <ThemeIcon variant={theme === 'light' ? 'moon' : 'sun'} />
               </Button>
             </FloatingToolbarField>
           </FloatingToolbarSection>

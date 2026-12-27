@@ -14,7 +14,12 @@ button.iconButton {
   cursor: pointer;
   transition:
     background 0.12s ease,
-    color 0.12s ease;
+    color 0.12s ease,
+    transform var(--ark-duration-fast) var(--ark-ease-out);
+}
+
+button.iconButton:active:not(:disabled) {
+  transform: scale(0.92);
 }
 
 button.iconButton:hover,

@@ -1,4 +1,4 @@
-import { EmptyPlaceholder, ExpandIcon, IconButton, List, ListItem, type ListItemId } from '@arktikum/components-react'
+import { EmptyPlaceholder, IconButton, List, ListItem, type ListItemId } from '@arktikum/components-react'
 import { type MouseEvent, useCallback, useState } from 'react'
 
 import styles from './ListExample.module.css'
@@ -20,12 +20,12 @@ const noop = () => {}
 
 interface ListExampleProps {
   initialTasks?: Task[]
+  onCollapse: () => void
 }
 
-export function ListExample({ initialTasks = INITIAL_TASKS }: ListExampleProps) {
+export function ListExample({ initialTasks = INITIAL_TASKS, onCollapse }: ListExampleProps) {
   const [tasks, setTasks] = useState(initialTasks)
   const [selectedId, setSelectedId] = useState<ListItemId | null>(null)
-  const [collapsed, setCollapsed] = useState(false)
 
   const handleAdd = useCallback(() => {
     setTasks((current) => {
@@ -43,31 +43,13 @@ export function ListExample({ initialTasks = INITIAL_TASKS }: ListExampleProps) 
     window.location.hash = `task-${id}`
   }, [])
 
-  const handleCollapse = useCallback(() => setCollapsed(true), [])
-  const handleExpand = useCallback(() => setCollapsed(false), [])
-
-  if (collapsed) {
-    return (
-      <button
-        className={styles.expandButton}
-        type="button"
-        onClick={handleExpand}
-        title="Expand list"
-      >
-        <ExpandIcon />
-        <span>Tasks</span>
-      </button>
-    )
-  }
-
   return (
     <List
       className={styles.list}
       title="Tasks"
       collapsible
-      collapsed={collapsed}
       variant="island"
-      onCollapse={handleCollapse}
+      onCollapse={onCollapse}
       headerActions={
         <IconButton
           onClick={handleAdd}

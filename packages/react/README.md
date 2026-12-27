@@ -23,3 +23,4 @@ import '@arktikum/components-react/styles.css'
 - `Select` — styled native select; `width`: `'default'`, `'fullWidth'`, `'fitContent'` or a number in px; `divider` separates the value from the chevron; `selectedLabel` replaces the displayed value (e.g. a short form)
 - `Separator` — inline vertical separator; `spaceLeft` and `spaceRight` take `SMALL`, `MEDIUM`, `LARGE` or a number of pixels
 - `ChevronIcon`, `CollapseIcon`, `CriticalPathIcon`, `CriticalPathOutlineIcon`, `ExpandIcon`, `GitHubIcon` — small inline SVG icons
+- `SidebarIcon` (`open`), `ThemeIcon` (`variant`: `sun` or `moon`) — icons that animate between their states; keep them mounted and change the prop
