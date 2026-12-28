@@ -26,13 +26,13 @@ input[type='checkbox'].checkbox {
   height: 14px;
   margin: 0;
   background: none;
-  border: 1px solid var(--checkbox-color, var(--ark-checkbox-color));
+  border: 1px solid var(--ark-checkbox-color);
   border-radius: 3px;
   cursor: pointer;
 }
 
 input[type='checkbox'].checkbox:checked {
-  background: var(--checkbox-color, var(--ark-checkbox-color));
+  background: var(--ark-checkbox-color);
 }
 
 input[type='checkbox'].checkbox:checked::after {
