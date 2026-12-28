@@ -12,18 +12,44 @@ import styles from './Select.module.css'
  */
 export type SelectWidth = 'default' | 'fullWidth' | 'fitContent' | number
 
+/** `open` — no border or background until hovered */
+export type SelectVariant = 'open'
+
 export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+  variant?: SelectVariant
   width?: SelectWidth
   divider?: boolean
   selectedLabel?: ReactNode
+  /** Replaces the default chevron, e.g. with `<ChevronsUpDownIcon />` */
+  icon?: ReactNode
+}
+
+function DefaultIcon() {
+  return (
+    <svg
+      width="8"
+      height="5"
+      viewBox="0 0 10 6"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M1 1l4 4 4-4" />
+    </svg>
+  )
 }
 
 export function Select({
   className,
   children,
+  variant,
   width = 'default',
   divider = false,
   selectedLabel,
+  icon = <DefaultIcon />,
   ...props
 }: SelectProps) {
   const isFixed = typeof width === 'number'
@@ -32,7 +58,7 @@ export function Select({
 
   return (
     <span
-      className={cx(styles.wrap, widthClass, divider && styles.withDivider)}
+      className={cx(styles.wrap, widthClass, divider && styles.withDivider, variant && styles[variant])}
       style={isFixed ? { width } : undefined}
     >
       {hasSelectedLabel ? (
@@ -49,6 +75,12 @@ export function Select({
       >
         {children}
       </select>
+      <span
+        className={styles.icon}
+        aria-hidden="true"
+      >
+        {icon}
+      </span>
     </span>
   )
 }

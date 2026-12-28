@@ -34,4 +34,8 @@
   /* Checkbox */
   --ark-checkbox-color: #85858f;
   --ark-checkbox-check-color: var(--ark-list-bg);
+
+  /* Indicator */
+  --ark-indicator-neutral-bg: rgb(63 63 70 / 0.42);
+  --ark-indicator-neutral-border: rgb(161 161 170 / 0.6);
 }

@@ -1,10 +1,19 @@
 .colorIndicator {
-  --color-indicator-light: color-mix(in srgb, var(--color-indicator-color) 55%, transparent);
-
   display: inline-block;
   flex-shrink: 0;
+  box-sizing: border-box;
   width: 10px;
   height: 10px;
   border-radius: 50%;
+}
+
+.colored {
+  --color-indicator-light: color-mix(in srgb, var(--color-indicator-color) 55%, transparent);
+
   background: linear-gradient(to bottom right, var(--color-indicator-light) 50%, var(--color-indicator-color) 50%);
+}
+
+.neutral {
+  border: 1px solid var(--ark-indicator-neutral-border);
+  background: var(--ark-indicator-neutral-bg) padding-box;
 }

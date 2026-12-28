@@ -1,5 +1,6 @@
 import {
   Button,
+  ChevronsUpDownIcon,
   CriticalPathIcon,
   CriticalPathOutlineIcon,
   GroupButton,
@@ -9,6 +10,8 @@ import {
   Switcher,
   SwitcherItem,
   ThemeIcon,
+  TodayFocusIcon,
+  TodayIcon,
 } from '@arktikum/components-react'
 import {
   Body,
@@ -178,7 +181,48 @@ export function App() {
                 </option>
               ))}
             </Select>
+            <Select
+              value={headerUnit}
+              variant="open"
+              width="fitContent"
+              onChange={handleHeaderUnitChange}
+              aria-label="Unit (open)"
+              title="Unit (open)"
+            >
+              {HEADER_UNITS.map(({ value, label }) => (
+                <option
+                  key={value}
+                  value={value}
+                >
+                  {label}
+                </option>
+              ))}
+            </Select>
+            <Select
+              value={headerUnit}
+              variant="open"
+              width="fitContent"
+              icon={<ChevronsUpDownIcon />}
+              onChange={handleHeaderUnitChange}
+              aria-label="Unit (open, custom icon)"
+              title="Unit (open, custom icon)"
+            >
+              {HEADER_UNITS.map(({ value, label }) => (
+                <option
+                  key={value}
+                  value={value}
+                >
+                  {label}
+                </option>
+              ))}
+            </Select>
             <Button variant="link">Go to</Button>
+            <IconButton title="Go to today">
+              <TodayIcon />
+            </IconButton>
+            <IconButton title="Go to today">
+              <TodayFocusIcon />
+            </IconButton>
             <IconButton
               onClick={toggleCriticalPath}
               checked={showCriticalPath}

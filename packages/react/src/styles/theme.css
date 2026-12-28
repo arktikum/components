@@ -41,6 +41,10 @@
   --ark-checkbox-color: #404040;
   --ark-checkbox-check-color: #ffffff;
 
+  /* Indicator */
+  --ark-indicator-neutral-bg: rgb(205 205 205 / 0.42);
+  --ark-indicator-neutral-border: rgb(112 112 112 / 0.83);
+
   /* Separator */
   --ark-separator: var(--ark-button-border);
   --ark-separator-bold: var(--ark-button-border-hover);

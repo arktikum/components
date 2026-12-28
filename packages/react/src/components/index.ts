@@ -27,6 +27,7 @@ export type { DropIndicator, ListItemId, ListItemProps, ListProps, ListRenderMet
 
 export {
   ChevronIcon,
+  ChevronsUpDownIcon,
   CollapseIcon,
   CriticalPathIcon,
   CriticalPathOutlineIcon,
@@ -34,6 +35,8 @@ export {
   GitHubIcon,
   SidebarIcon,
   ThemeIcon,
+  TodayFocusIcon,
+  TodayIcon,
 } from './icons/index.ts'
 export type { SidebarIconProps, ThemeIconProps } from './icons/index.ts'
 
@@ -41,7 +44,7 @@ export { Logo, arktikumLogo } from './Logo/index.ts'
 export type { LogoProps } from './Logo/index.ts'
 
 export { Select } from './Select/index.ts'
-export type { SelectProps, SelectWidth } from './Select/index.ts'
+export type { SelectProps, SelectVariant, SelectWidth } from './Select/index.ts'
 
 export { Separator, SeparatorSpaceMap } from './Separator/index.ts'
 export type { SeparatorProps, SeparatorSpace, SeparatorVariant } from './Separator/index.ts'

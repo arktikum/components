@@ -5,7 +5,7 @@ Reusable React UI components for Arktikum.
 ## Usage
 
 ```tsx
-import { Button, Checkbox, ColorIndicator, DotIndicator, EmptyPlaceholder, GroupButton, IconButton, LinkIcon, List, ListItem, Logo, Select, Separator, Switcher, SwitcherItem } from '@arktikum/components-react'
+import { Button, Checkbox, ChevronsUpDownIcon, ColorIndicator, DotIndicator, EmptyPlaceholder, GroupButton, IconButton, LinkIcon, List, ListItem, Logo, Select, Separator, Switcher, SwitcherItem } from '@arktikum/components-react'
 import '@arktikum/components-react/styles.css'
 ```
 
@@ -13,7 +13,7 @@ import '@arktikum/components-react/styles.css'
 
 - `Button` — link and icon button variants
 - `Checkbox` — native checkbox in the given `color`, `--ark-checkbox-color` of the theme by default; `children` are its label (without them pass `aria-label`); `indicatorColor` shows a `DotIndicator` at the right side
-- `ColorIndicator` — small two-tone circle in the given `color`
+- `ColorIndicator` — small two-tone circle in the given `color`; without `color` it is a neutral outlined circle, e.g. for finished items
 - `DotIndicator` — small dot with a halo in the given `color`, e.g. to mark a category (pass `title`)
 - `EmptyPlaceholder` — message centered in its container, with an optional `title`
 - `GroupButton` — joins several `Button`s under one border with dividers between them (pass `aria-label`)
@@ -23,7 +23,7 @@ import '@arktikum/components-react/styles.css'
 - `List` — generic list shell with a header, scroll container, resizable width and optional collapse button; `emptyPlaceholder` is shown when there are no items
 - `ListItem` — presentational list row with selection, editing, drag-and-drop and expand/collapse support; pass `onNavigate` to render the name as a link
 - `Logo` — logo image in two sizes (defaults to the Arktikum mark, also exported as `arktikumLogo`)
-- `Select` — styled native select; `width`: `'default'`, `'fullWidth'`, `'fitContent'` or a number in px; `divider` separates the value from the chevron; `selectedLabel` replaces the displayed value (e.g. a short form)
+- `Select` — styled native select; `variant="open"` removes the border and the background until hovered; `width`: `'default'`, `'fullWidth'`, `'fitContent'` or a number in px; `divider` separates the value from the chevron; `selectedLabel` replaces the displayed value (e.g. a short form); `icon` replaces the default chevron, e.g. `icon={<ChevronsUpDownIcon />}`
 - `Separator` — inline vertical separator; `spaceLeft` and `spaceRight` take `SMALL`, `MEDIUM`, `LARGE` or a number of pixels
-- `ChevronIcon`, `CollapseIcon`, `CriticalPathIcon`, `CriticalPathOutlineIcon`, `ExpandIcon`, `GitHubIcon` — small inline SVG icons
+- `ChevronIcon`, `ChevronsUpDownIcon`, `CollapseIcon`, `CriticalPathIcon`, `CriticalPathOutlineIcon`, `ExpandIcon`, `GitHubIcon`, `TodayFocusIcon`, `TodayIcon` — small inline SVG icons
 - `SidebarIcon` (`open`), `ThemeIcon` (`variant`: `sun` or `moon`) — icons that animate between their states; keep them mounted and change the prop

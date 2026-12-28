@@ -22,10 +22,6 @@
 }
 
 .option:hover {
-  background: color-mix(in srgb, var(--ark-accent) 8%, transparent);
+  background: var(--ark-list-row-hover);
   color: var(--ark-list-row-selected-text);
-}
-
-:global([data-theme='dark']) .option:hover {
-  background: color-mix(in srgb, var(--ark-accent) 18%, transparent);
 }

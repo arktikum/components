@@ -2,11 +2,17 @@ import { ColorIndicator } from '@arktikum/components-react'
 
 import styles from './GridExample.module.css'
 
-const CATEGORIES = [
+interface Category {
+  title: string
+  color?: string
+  tasks: string[]
+}
+
+const CATEGORIES: Category[] = [
   { title: 'Backlog', color: '#94a3b8', tasks: ['Collect feedback', 'Plan next release'] },
   { title: 'In progress', color: '#8b5cf6', tasks: ['Implementation'] },
   { title: 'Review', color: '#f59e0b', tasks: ['API naming', 'Dark theme'] },
-  { title: 'Done', color: '#22c55e', tasks: ['Research', 'Design', 'Prototype'] },
+  { title: 'Done', tasks: ['Research', 'Design', 'Prototype'] },
 ]
 
 export function GridExample() {
