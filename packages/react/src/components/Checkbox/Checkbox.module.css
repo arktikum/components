@@ -35,6 +35,10 @@ input[type='checkbox'].checkbox:checked {
   background: var(--ark-checkbox-color);
 }
 
+input[type='checkbox'].checkbox:checked:hover {
+  border-color: var(--ark-checkbox-color);
+}
+
 input[type='checkbox'].checkbox:checked::after {
   content: '';
   position: absolute;
