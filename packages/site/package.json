@@ -1,6 +1,6 @@
 {
   "name": "@arktikum/components-site",
-  "version": "0.0.10",
+  "version": "0.0.11",
   "description": "Reusable React UI components for building playgrounds.",
   "keywords": [
     "playground",
