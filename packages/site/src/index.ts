@@ -1,3 +1,6 @@
+import '@/styles/theme.css'
+import '@/styles/themes/dark.css'
+
 export { Body } from '@/components/Body/index.ts'
 export type { BodyProps } from '@/components/Body/index.ts'
 
@@ -29,3 +32,6 @@ export type {
   FloatingToolbarProps,
   FloatingToolbarSectionProps,
 } from '@/components/FloatingToolbar/index.ts'
+
+export { useBrowserTheme } from '@/hooks/useBrowserTheme.ts'
+export type { Theme } from '@/hooks/useBrowserTheme.ts'

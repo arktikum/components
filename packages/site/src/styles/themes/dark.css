@@ -1,0 +1,10 @@
+:where([data-theme='dark']) {
+  --pg-bg: #1c1c1c;
+  --pg-surface: #1c1c1c;
+  --pg-muted: #282828;
+  --pg-border: #333333;
+  --pg-header-border: var(--pg-border);
+  --pg-text: #f4f4f5;
+  --pg-text-secondary: #9d9da8;
+  --pg-accent: #6366f1;
+}

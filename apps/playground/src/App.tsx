@@ -23,8 +23,10 @@ import {
   FloatingToolbarSection,
   Header,
   Layout,
+  useBrowserTheme,
+  type Theme,
 } from '@arktikum/components-site'
-import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useState, type ChangeEvent } from 'react'
 
 import styles from './App.module.css'
 import { CheckboxExample } from './CheckboxExample.tsx'
@@ -49,7 +51,9 @@ const ZOOM_MAX = 200
 
 export function App() {
   const [sampleSize, setSampleSize] = useState(100)
-  const [theme, setTheme] = useState<'light' | 'dark'>('light')
+  const browserTheme = useBrowserTheme()
+  const [selectedTheme, setSelectedTheme] = useState<Theme>()
+  const theme = selectedTheme ?? browserTheme
   const [zoom, setZoom] = useState(30)
   const [scale, setScale] = useState('day')
   const [headerUnit, setHeaderUnit] = useState('day')
@@ -57,7 +61,7 @@ export function App() {
   const [showCriticalPath, setShowCriticalPath] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(true)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
   }, [theme])
 
@@ -82,8 +86,8 @@ export function App() {
   }, [])
 
   const toggleTheme = useCallback(() => {
-    setTheme((current) => (current === 'light' ? 'dark' : 'light'))
-  }, [])
+    setSelectedTheme(theme === 'light' ? 'dark' : 'light')
+  }, [theme])
 
   const toggleSidebar = useCallback(() => {
     setSidebarOpen((current) => !current)

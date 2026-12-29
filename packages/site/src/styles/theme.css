@@ -1,0 +1,12 @@
+:where(:root) {
+  --pg-font-size: 13px;
+
+  --pg-bg: #ffffff;
+  --pg-surface: #ffffff;
+  --pg-muted: #f4f4f5;
+  --pg-border: #f3f3f3;
+  --pg-header-border: var(--pg-border);
+  --pg-text: #18181b;
+  --pg-text-secondary: #71717a;
+  --pg-accent: #6366f1;
+}

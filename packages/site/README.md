@@ -21,6 +21,20 @@ import '@arktikum/components-site/styles.css'
 - `Title` — header building block
 - `FloatingToolbar` and its layout pieces (`FloatingToolbarSection`, `FloatingToolbarDivider`, `FloatingToolbarField`, `FloatingToolbarFieldValue`, `FloatingToolbarIconGroup`)
 
+## Theming
+
+The styles define light colors and a dark theme, which is enabled by `data-theme="dark"` on the root element. Override any `--pg-*` variable (`--pg-bg`, `--pg-surface`, `--pg-muted`, `--pg-border`, `--pg-header-border`, `--pg-text`, `--pg-text-secondary`, `--pg-accent`, `--pg-font-size`) on `:root` to customize them.
+
+`useBrowserTheme` returns the theme preferred by the browser, `'light'` or `'dark'`, and updates when the preference changes:
+
+```tsx
+const theme = useBrowserTheme()
+
+useLayoutEffect(() => {
+  document.documentElement.setAttribute('data-theme', theme)
+}, [theme])
+```
+
 ## Assets
 
 The Arktikum mark is published as a package asset and can be imported by any consumer:

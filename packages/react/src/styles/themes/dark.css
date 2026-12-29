@@ -16,8 +16,8 @@
   --ark-selection-border: #a78bfa;
 
   /* List */
-  --ark-list-bg: #17171b;
-  --ark-list-border: #1f1f24;
+  --ark-list-bg: #282828;
+  --ark-list-border: #333333;
   --ark-list-header-color: var(--ark-text-secondary);
   --ark-list-row-hover: #f0f0f012;
   --ark-list-row-selected: var(--ark-list-bg);
