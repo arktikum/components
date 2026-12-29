@@ -24,10 +24,10 @@
   --ark-list-row-selected-text: var(--ark-text);
 
   /* Button */
-  --ark-button-bg: #333333;
-  --ark-button-bg-hover: #3f3f3f;
-  --ark-button-border: #3f3f3f;
-  --ark-button-border-hover: #555555;
+  --ark-button-bg: rgb(255 255 255 / 0.06);
+  --ark-button-bg-hover: rgb(255 255 255 / 0.12);
+  --ark-button-border: rgb(255 255 255 / 0.12);
+  --ark-button-border-hover: rgb(255 255 255 / 0.22);
   --ark-button-color: var(--ark-text-secondary);
   --ark-button-color-hover: var(--ark-text);
 
