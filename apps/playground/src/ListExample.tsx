@@ -7,6 +7,7 @@ import {
   ListHeader,
   ListItem,
   type ListItemId,
+  Sidebar,
 } from '@arktikum/components-react'
 import { type MouseEvent, useCallback, useState } from 'react'
 
@@ -62,59 +63,62 @@ export function ListExample({ initialTasks = INITIAL_TASKS, onCollapse }: ListEx
   }, [])
 
   return (
-    <List
-      className={styles.list}
+    <Sidebar
+      className={styles.sidebar}
       variant="island"
-      header={
-        <ListHeader
-          title="Tasks"
-          actions={
-            <>
-              <IconButton
-                onClick={handleAdd}
-                title="Add task"
-              >
-                ＋
-              </IconButton>
-              <IconButton
-                onClick={onCollapse}
-                title="Collapse list"
-              >
-                <CollapseIcon />
-              </IconButton>
-            </>
-          }
-        />
-      }
-      items={tasks}
-      emptyPlaceholder={
-        <EmptyPlaceholder title="No tasks">Create .md files in the project folder to see tasks</EmptyPlaceholder>
-      }
-      getItemId={(task) => task.id}
-      renderItem={(task) => (
-        <ListItem
-          id={task.id}
-          level={0}
-          name={task.name}
-          icon={
-            task.category && (
-              <DotIndicator
-                color={task.category.color}
-                title={task.category.title}
-              />
-            )
-          }
-          isSelected={selectedId === task.id}
-          isEditing={false}
-          isCollapsed={false}
-          hasChildren={false}
-          onClick={handleSelect}
-          onNavigate={handleNavigate}
-          onToggleCollapse={noop}
-          onCommitEdit={noop}
-          onCancelEdit={noop}
-        />
-      )}
-    />
+    >
+      <List
+        header={
+          <ListHeader
+            title="Tasks"
+            actions={
+              <>
+                <IconButton
+                  onClick={handleAdd}
+                  title="Add task"
+                >
+                  ＋
+                </IconButton>
+                <IconButton
+                  onClick={onCollapse}
+                  title="Collapse list"
+                >
+                  <CollapseIcon />
+                </IconButton>
+              </>
+            }
+          />
+        }
+        items={tasks}
+        emptyPlaceholder={
+          <EmptyPlaceholder title="No tasks">Create .md files in the project folder to see tasks</EmptyPlaceholder>
+        }
+        getItemId={(task) => task.id}
+        renderItem={(task) => (
+          <ListItem
+            id={task.id}
+            level={0}
+            name={task.name}
+            icon={
+              task.category && (
+                <DotIndicator
+                  color={task.category.color}
+                  title={task.category.title}
+                />
+              )
+            }
+            isSelected={selectedId === task.id}
+            isEditing={false}
+            isCollapsed={false}
+            hasChildren={false}
+            onClick={handleSelect}
+            onNavigate={handleNavigate}
+            onToggleCollapse={noop}
+            onCommitEdit={noop}
+            onCancelEdit={noop}
+          />
+        )}
+      />
+    </Sidebar>
   )
 }

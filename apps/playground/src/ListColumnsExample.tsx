@@ -6,6 +6,7 @@ import {
   ListItem,
   ListItemColumn,
   type ListItemId,
+  Sidebar,
 } from '@arktikum/components-react'
 import { useState } from 'react'
 
@@ -38,39 +39,42 @@ export function ListColumnsExample() {
   const [selectedId, setSelectedId] = useState<ListItemId | null>(null)
 
   return (
-    <List
-      className={styles.list}
+    <Sidebar
+      className={styles.sidebar}
       variant="island"
       width={420}
-      header={
-        <ListHeader>
-          <ListHeaderColumn width={COLUMN_WIDTHS.start}>Start</ListHeaderColumn>
-          <ListHeaderColumn width={COLUMN_WIDTHS.end}>End</ListHeaderColumn>
-          <ListHeaderColumn width={COLUMN_WIDTHS.progress}>Progress</ListHeaderColumn>
-        </ListHeader>
-      }
-      items={TASKS}
-      getItemId={(task) => task.id}
-      renderItem={(task, index) => (
-        <ListItem
-          id={task.id}
-          level={task.level}
-          name={task.name}
-          icon={task.color && <DotIndicator color={task.color} />}
-          isSelected={selectedId === task.id}
-          isEditing={false}
-          isCollapsed={false}
-          hasChildren={(TASKS[index + 1]?.level ?? 0) > task.level}
-          onClick={setSelectedId}
-          onToggleCollapse={noop}
-          onCommitEdit={noop}
-          onCancelEdit={noop}
-        >
-          <ListItemColumn width={COLUMN_WIDTHS.start}>{task.start}</ListItemColumn>
-          <ListItemColumn width={COLUMN_WIDTHS.end}>{task.end}</ListItemColumn>
-          <ListItemColumn width={COLUMN_WIDTHS.progress}>{task.progress}%</ListItemColumn>
-        </ListItem>
-      )}
-    />
+    >
+      <List
+        header={
+          <ListHeader>
+            <ListHeaderColumn width={COLUMN_WIDTHS.start}>Start</ListHeaderColumn>
+            <ListHeaderColumn width={COLUMN_WIDTHS.end}>End</ListHeaderColumn>
+            <ListHeaderColumn width={COLUMN_WIDTHS.progress}>Progress</ListHeaderColumn>
+          </ListHeader>
+        }
+        items={TASKS}
+        getItemId={(task) => task.id}
+        renderItem={(task, index) => (
+          <ListItem
+            id={task.id}
+            level={task.level}
+            name={task.name}
+            icon={task.color && <DotIndicator color={task.color} />}
+            isSelected={selectedId === task.id}
+            isEditing={false}
+            isCollapsed={false}
+            hasChildren={(TASKS[index + 1]?.level ?? 0) > task.level}
+            onClick={setSelectedId}
+            onToggleCollapse={noop}
+            onCommitEdit={noop}
+            onCancelEdit={noop}
+          >
+            <ListItemColumn width={COLUMN_WIDTHS.start}>{task.start}</ListItemColumn>
+            <ListItemColumn width={COLUMN_WIDTHS.end}>{task.end}</ListItemColumn>
+            <ListItemColumn width={COLUMN_WIDTHS.progress}>{task.progress}%</ListItemColumn>
+          </ListItem>
+        )}
+      />
+    </Sidebar>
   )
 }

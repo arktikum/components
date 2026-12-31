@@ -1,6 +1,6 @@
 import type { ReactNode, UIEvent } from 'react'
 
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useLayoutEffect, useRef } from 'react'
 
 import { cx } from '@/utils/classNames.ts'
 
@@ -37,18 +37,8 @@ export interface ListProps<T> {
   renderItem: (item: T, index: number, meta: ListRenderMeta) => ReactNode
   /** Rendered in place of the rows when `items` is empty (for example an `EmptyPlaceholder`). */
   emptyPlaceholder?: ReactNode
-  variant?: 'island' | 'default'
   /** Rendered above the rows, usually a `ListHeader`. */
   header?: ReactNode
-  minWidth?: number
-  maxWidth?: number
-  onWidthChange?: (width: number) => void
-  /**
-   * Optional width in pixels. When provided it overrides the default CSS
-   * width and acts as the initial width (updates are kept in sync, so it can
-   * be used as a controlled value via `onWidthChange`).
-   */
-  width?: number
 
   /**
    * Virtualization is enabled when `totalHeight`, `scrollTop` and
@@ -63,11 +53,11 @@ export interface ListProps<T> {
 }
 
 /**
- * Generic list shell.
+ * Generic list that fills its flex parent, for example a `Sidebar`.
  *
- * It owns the presentational chrome shared by list-like sidebars: the header
- * slot, the scroll container, a resizable width and drop-target propagation. It knows nothing about tasks, stores or other
- * domain state — items are rendered via `renderItem`.
+ * It owns the header slot, the scroll container and drop-target propagation. It
+ * knows nothing about tasks, stores or other domain state — items are rendered
+ * via `renderItem`.
  *
  * Two rendering modes:
  * - Virtualized (default when `totalHeight`/`scrollTop`/`onScrollTopChange`
@@ -87,27 +77,12 @@ export function List<T>({
   renderItem,
   emptyPlaceholder,
   header,
-  variant = 'default',
-  minWidth = 160,
-  maxWidth = 600,
-  onWidthChange,
-  width: widthProp,
   totalHeight,
   scrollTop,
   onScrollTopChange,
   dropIndicator = null,
 }: ListProps<T>) {
   const scrollRef = useRef<HTMLDivElement>(null)
-  const listRef = useRef<HTMLDivElement>(null)
-  const resizeDragRef = useRef<{ startX: number; startWidth: number } | null>(null)
-  const [width, setWidth] = useState<number | null>(widthProp ?? null)
-
-  // Keep the internal width in sync when the caller controls it.
-  useEffect(() => {
-    if (widthProp !== undefined) {
-      setWidth(widthProp)
-    }
-  }, [widthProp])
   const isSyncingRef = useRef(false)
   const rafRef = useRef(0)
 
@@ -145,108 +120,55 @@ export function List<T>({
     [virtualized, onScrollTopChange]
   )
 
-  const handleResizePointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    const el = listRef.current
-    if (!el) return
-
-    e.preventDefault()
-    resizeDragRef.current = {
-      startX: e.clientX,
-      startWidth: el.getBoundingClientRect().width,
-    }
-    e.currentTarget.setPointerCapture(e.pointerId)
-  }, [])
-
-  const handleResizePointerMove = useCallback(
-    (e: React.PointerEvent<HTMLDivElement>) => {
-      const drag = resizeDragRef.current
-      if (!drag) return
-
-      const next = Math.min(maxWidth, Math.max(minWidth, drag.startWidth + e.clientX - drag.startX))
-      setWidth(next)
-    },
-    [minWidth, maxWidth]
-  )
-
-  const handleResizePointerUp = useCallback(
-    (e: React.PointerEvent<HTMLDivElement>) => {
-      const drag = resizeDragRef.current
-      resizeDragRef.current = null
-
-      if (drag) {
-        const next = Math.min(maxWidth, Math.max(minWidth, drag.startWidth + e.clientX - drag.startX))
-        setWidth(next)
-        onWidthChange?.(next)
-      }
-
-      e.currentTarget.releasePointerCapture?.(e.pointerId)
-    },
-    [minWidth, maxWidth, onWidthChange]
-  )
-
   const renderRows = () =>
     items.map((item, index) => {
       const id = getItemId(item, index)
       const dropPosition = dropIndicator?.itemId === id ? dropIndicator.position : null
 
-      return (
-        <Fragment key={id}>{renderItem(item, index, { dropPosition })}</Fragment>
-      )
+      return <Fragment key={id}>{renderItem(item, index, { dropPosition })}</Fragment>
     })
 
   const showEmptyPlaceholder = items.length === 0 && emptyPlaceholder !== undefined
 
   return (
-    <div
-      ref={listRef}
-      className={`${styles.list} ${className ?? ''} ${cx(variant === 'island' && styles.island)}`}
-      style={width !== null ? { width: `${width}px`, minWidth: `${width}px` } : undefined}
-    >
-      <div className={styles.content}>
-        {header}
-        <div
-          ref={scrollRef}
-          className={styles.rows}
-          onScroll={handleScroll}
-        >
-          {showEmptyPlaceholder ? (
-            emptyPlaceholder
-          ) : virtualized ? (
-            <>
-              <div
-                className={styles.rowsContent}
-                style={{
-                  position: 'absolute',
-                  left: 0,
-                  top: 0,
-                  minWidth: '1px',
-                  height: totalHeight,
-                }}
-              />
-              <div
-                style={{
-                  position: 'sticky',
-                  top: 0,
-                  left: 0,
-                  width: '100%',
-                  height: '100%',
-                  zIndex: 1,
-                }}
-              >
-                {renderRows()}
-              </div>
-            </>
-          ) : (
-            renderRows()
-          )}
-        </div>
-      </div>
+    <div className={cx(styles.list, className)}>
+      {header}
       <div
-        className={styles.resizeHandle}
-        onPointerDown={handleResizePointerDown}
-        onPointerMove={handleResizePointerMove}
-        onPointerUp={handleResizePointerUp}
-      />
+        ref={scrollRef}
+        className={styles.rows}
+        onScroll={handleScroll}
+      >
+        {showEmptyPlaceholder ? (
+          emptyPlaceholder
+        ) : virtualized ? (
+          <>
+            <div
+              className={styles.rowsContent}
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: 0,
+                minWidth: '1px',
+                height: totalHeight,
+              }}
+            />
+            <div
+              style={{
+                position: 'sticky',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                zIndex: 1,
+              }}
+            >
+              {renderRows()}
+            </div>
+          </>
+        ) : (
+          renderRows()
+        )}
+      </div>
     </div>
   )
 }

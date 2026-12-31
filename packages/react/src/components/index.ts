@@ -60,5 +60,8 @@ export type { SelectProps, SelectVariant, SelectWidth } from './Select/index.ts'
 export { Separator, SeparatorSpaceMap } from './Separator/index.ts'
 export type { SeparatorProps, SeparatorSpace, SeparatorVariant } from './Separator/index.ts'
 
+export { Sidebar } from './Sidebar/index.ts'
+export type { SidebarProps } from './Sidebar/index.ts'
+
 export { Switcher, SwitcherItem } from './Switcher/index.ts'
 export type { SwitcherItemProps, SwitcherProps } from './Switcher/index.ts'
