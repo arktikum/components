@@ -53,27 +53,6 @@
   background: var(--ark-selection-border);
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  height: calc(var(--ark-header-height) / 2);
-  margin-bottom: calc(var(--ark-header-height) / 2);
-  padding: 0 10px 0 12px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--ark-list-header-color);
-}
-
-.headerActions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: auto;
-}
-
 .rows {
   position: relative;
   flex: 1;

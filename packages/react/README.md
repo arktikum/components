@@ -5,7 +5,7 @@ Reusable React UI components for Arktikum.
 ## Usage
 
 ```tsx
-import { Button, Checkbox, ChevronsUpDownIcon, ColorIndicator, DotIndicator, EmptyPlaceholder, GroupButton, IconButton, LinkIcon, List, ListItem, Logo, Select, Separator, Switcher, SwitcherItem } from '@arktikum/components-react'
+import { Button, Checkbox, ChevronsUpDownIcon, ColorIndicator, DotIndicator, EmptyPlaceholder, GroupButton, IconButton, LinkIcon, List, ListHeader, ListHeaderColumn, ListItem, ListItemBase, ListItemColumn, Logo, Select, Separator, Switcher, SwitcherItem } from '@arktikum/components-react'
 import '@arktikum/components-react/styles.css'
 ```
 
@@ -20,8 +20,12 @@ import '@arktikum/components-react/styles.css'
 - `IconButton` — compact borderless button for a single icon (pass `aria-label` or `title`); set `checked` to use it as a toggle
 - `LinkIcon` — link wrapping a single icon, opens in a new tab by default (pass `aria-label` or `title`)
 - `Switcher`, `SwitcherItem` — shadcn-style tab list (no content) with a sliding active background
-- `List` — generic list shell with a header, scroll container, resizable width and optional collapse button; `emptyPlaceholder` is shown when there are no items
-- `ListItem` — presentational list row with selection, editing, drag-and-drop and expand/collapse support; pass `onNavigate` to render the name as a link
+- `List` — generic list shell with a scroll container and resizable width; `header` takes a `ListHeader`; `emptyPlaceholder` is shown when there are no items
+- `ListHeader` — header of a `List` with an optional `title` and `actions`; `children` are the column names on the second line; the height is always the same
+- `ListHeaderColumn` — column title of a `ListHeader`; give it the same `width` as the `ListItemColumn`s below it
+- `ListItem` — presentational list row with selection, editing, drag-and-drop and expand/collapse support; pass `onNavigate` to render the name as a link; `children` are rendered between the name and the icon
+- `ListItemBase` — the same row without the name, icon and editing; `children` are its content, `trailing` is rendered at the right side regardless of `level`
+- `ListItemColumn` — column of a `ListItem`; `width` is a number in px, `'20%'` of the row or `'1fr'` of the free space, which is shared with the name (`1fr`)
 - `Logo` — logo image in two sizes (defaults to the Arktikum mark, also exported as `arktikumLogo`)
 - `Select` — styled native select; `variant="open"` removes the border and the background until hovered; `width`: `'default'`, `'fullWidth'`, `'fitContent'` or a number in px; `divider` separates the value from the chevron; `selectedLabel` replaces the displayed value (e.g. a short form); `icon` replaces the default chevron, e.g. `icon={<ChevronsUpDownIcon />}`
 - `Separator` — inline vertical separator; `spaceLeft` and `spaceRight` take `SMALL`, `MEDIUM`, `LARGE` or a number of pixels

@@ -1,0 +1,60 @@
+/* As high as the header of the Gantt chart, so that the rows of both are aligned */
+.header {
+  flex: none;
+  height: var(--ark-header-height);
+  font-size: 12px;
+  color: var(--ark-list-header-color);
+}
+
+.top,
+.columns {
+  display: flex;
+  align-items: center;
+  height: 50%;
+}
+
+.top {
+  gap: 8px;
+  padding: 0 10px 0 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.title {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+/* The same horizontal layout as in ListItem: the name, the columns and the icon */
+.columns {
+  padding: 0 16px 0 10px;
+  overflow: hidden;
+  font-weight: 500;
+}
+
+.columns::before {
+  content: '';
+  flex: 1 1 0;
+}
+
+.columns::after {
+  content: '';
+  flex: none;
+  width: 20px;
+}
+
+/* The scrollbar of the rows would shift their columns */
+.columns,
+.header:has(.columns) + * {
+  scrollbar-gutter: stable;
+}

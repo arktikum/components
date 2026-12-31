@@ -5,6 +5,7 @@
   /* Surface */
   --ark-text: #dadada;
   --ark-text-secondary: #b3b3b3;
+  --ark-text-pale: #a6a6a6;
   --ark-text-muted: #999999;
   --ark-surface: #1c1c1c;
   --ark-muted: rgb(255 255 255 / 0.067);
@@ -19,6 +20,7 @@
   --ark-list-bg: #282828;
   --ark-list-border: #333333;
   --ark-list-header-color: var(--ark-text-secondary);
+  --ark-list-text-column: var(--ark-text-pale);
   --ark-list-row-hover: rgb(255 255 255 / 0.067);
   --ark-list-row-selected: var(--ark-list-row-hover);
   --ark-list-row-selected-text: var(--ark-text);

@@ -2,8 +2,6 @@ import type { ReactNode, UIEvent } from 'react'
 
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-import { IconButton } from '@/components/IconButton/index.ts'
-import { CollapseIcon } from '@/components/icons/index.ts'
 import { cx } from '@/utils/classNames.ts'
 
 import styles from './List.module.css'
@@ -40,17 +38,8 @@ export interface ListProps<T> {
   /** Rendered in place of the rows when `items` is empty (for example an `EmptyPlaceholder`). */
   emptyPlaceholder?: ReactNode
   variant?: 'island' | 'default'
-  title?: ReactNode
-  /** Extra actions rendered in the header (for example an "add" button). */
-  headerActions?: ReactNode
-  /** When true, renders a collapse button and hides the list while collapsed. */
-  collapsible?: boolean
-  /** Controlled collapsed state. */
-  collapsed?: boolean
-  /** Called when the collapse button is clicked. */
-  onCollapse?: () => void
-  /** Icon for the collapse button. */
-  collapseIcon?: ReactNode
+  /** Rendered above the rows, usually a `ListHeader`. */
+  header?: ReactNode
   minWidth?: number
   maxWidth?: number
   onWidthChange?: (width: number) => void
@@ -76,9 +65,8 @@ export interface ListProps<T> {
 /**
  * Generic list shell.
  *
- * It owns the presentational chrome shared by list-like sidebars: the header,
- * the scroll container, a resizable width, an optional collapse button and
- * drop-target propagation. It knows nothing about tasks, stores or other
+ * It owns the presentational chrome shared by list-like sidebars: the header
+ * slot, the scroll container, a resizable width and drop-target propagation. It knows nothing about tasks, stores or other
  * domain state — items are rendered via `renderItem`.
  *
  * Two rendering modes:
@@ -98,13 +86,8 @@ export function List<T>({
   getItemId,
   renderItem,
   emptyPlaceholder,
-  title,
-  headerActions,
+  header,
   variant = 'default',
-  collapsible = false,
-  collapsed = false,
-  onCollapse,
-  collapseIcon,
   minWidth = 160,
   maxWidth = 600,
   onWidthChange,
@@ -213,10 +196,6 @@ export function List<T>({
 
   const showEmptyPlaceholder = items.length === 0 && emptyPlaceholder !== undefined
 
-  if (collapsible && collapsed) {
-    return null
-  }
-
   return (
     <div
       ref={listRef}
@@ -224,25 +203,7 @@ export function List<T>({
       style={width !== null ? { width: `${width}px`, minWidth: `${width}px` } : undefined}
     >
       <div className={styles.content}>
-        {(title !== undefined || headerActions !== undefined || collapsible) && (
-          <div className={styles.header}>
-            {title !== undefined && <span>{title}</span>}
-            {(headerActions !== undefined || collapsible) && (
-              <div className={styles.headerActions}>
-                {headerActions}
-                {collapsible && (
-                  <IconButton
-                    title="Collapse list"
-                    aria-label="Collapse list"
-                    onClick={onCollapse}
-                  >
-                    {collapseIcon ?? <CollapseIcon />}
-                  </IconButton>
-                )}
-              </div>
-            )}
-          </div>
-        )}
+        {header}
         <div
           ref={scrollRef}
           className={styles.rows}

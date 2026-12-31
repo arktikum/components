@@ -1,4 +1,13 @@
-import { DotIndicator, EmptyPlaceholder, IconButton, List, ListItem, type ListItemId } from '@arktikum/components-react'
+import {
+  CollapseIcon,
+  DotIndicator,
+  EmptyPlaceholder,
+  IconButton,
+  List,
+  ListHeader,
+  ListItem,
+  type ListItemId,
+} from '@arktikum/components-react'
 import { type MouseEvent, useCallback, useState } from 'react'
 
 import styles from './ListExample.module.css'
@@ -55,17 +64,27 @@ export function ListExample({ initialTasks = INITIAL_TASKS, onCollapse }: ListEx
   return (
     <List
       className={styles.list}
-      title="Tasks"
-      collapsible
       variant="island"
-      onCollapse={onCollapse}
-      headerActions={
-        <IconButton
-          onClick={handleAdd}
-          title="Add task"
-        >
-          ＋
-        </IconButton>
+      header={
+        <ListHeader
+          title="Tasks"
+          actions={
+            <>
+              <IconButton
+                onClick={handleAdd}
+                title="Add task"
+              >
+                ＋
+              </IconButton>
+              <IconButton
+                onClick={onCollapse}
+                title="Collapse list"
+              >
+                <CollapseIcon />
+              </IconButton>
+            </>
+          }
+        />
       }
       items={tasks}
       emptyPlaceholder={

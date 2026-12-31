@@ -31,6 +31,7 @@ import { useCallback, useLayoutEffect, useMemo, useState, type ChangeEvent } fro
 import styles from './App.module.css'
 import { CheckboxExample } from './CheckboxExample.tsx'
 import { GridExample } from './GridExample.tsx'
+import { ListColumnsExample } from './ListColumnsExample.tsx'
 import { ListExample } from './ListExample.tsx'
 
 import '@arktikum/components-react/styles.css'
@@ -254,7 +255,8 @@ export function App() {
       <Body>
         <div className={styles.content}>
           {sidebarOpen && view === 'calendar' && <CheckboxExample onCollapse={toggleSidebar} />}
-          {sidebarOpen && view !== 'calendar' && (
+          {sidebarOpen && view === 'timeline' && <ListColumnsExample />}
+          {sidebarOpen && view !== 'calendar' && view !== 'timeline' && (
             <ListExample
               key={view === 'grid' ? 'empty' : 'tasks'}
               initialTasks={view === 'grid' ? [] : undefined}

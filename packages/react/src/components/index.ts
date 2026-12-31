@@ -22,8 +22,19 @@ export type { IconButtonProps } from './IconButton/index.ts'
 export { LinkIcon } from './LinkIcon/index.ts'
 export type { LinkIconProps } from './LinkIcon/index.ts'
 
-export { List, ListItem } from './List/index.ts'
-export type { DropIndicator, ListItemId, ListItemProps, ListProps, ListRenderMeta } from './List/index.ts'
+export { List, ListHeader, ListHeaderColumn, ListItem, ListItemBase, ListItemColumn } from './List/index.ts'
+export type {
+  DropIndicator,
+  ListColumnWidth,
+  ListHeaderColumnProps,
+  ListHeaderProps,
+  ListItemBaseProps,
+  ListItemColumnProps,
+  ListItemId,
+  ListItemProps,
+  ListProps,
+  ListRenderMeta,
+} from './List/index.ts'
 
 export {
   ChevronIcon,

@@ -1,4 +1,4 @@
-import { Checkbox, List } from '@arktikum/components-react'
+import { Checkbox, CollapseIcon, IconButton, List, ListHeader } from '@arktikum/components-react'
 import { useState } from 'react'
 
 import styles from './CheckboxExample.module.css'
@@ -49,10 +49,20 @@ export function CheckboxExample({ onCollapse }: CheckboxExampleProps) {
   return (
     <List
       className={styles.list}
-      title="Calendar"
-      collapsible
       variant="island"
-      onCollapse={onCollapse}
+      header={
+        <ListHeader
+          title="Calendar"
+          actions={
+            <IconButton
+              onClick={onCollapse}
+              title="Collapse list"
+            >
+              <CollapseIcon />
+            </IconButton>
+          }
+        />
+      }
       items={GROUPS}
       getItemId={(group) => group.title}
       renderItem={(group) => (
