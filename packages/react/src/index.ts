@@ -40,6 +40,7 @@ export type { LinkIconProps } from '@/components/LinkIcon/index.ts'
 export { List, ListHeader, ListHeaderColumn, ListItem, ListItemBase, ListItemColumn } from '@/components/List/index.ts'
 export type {
   DropIndicator,
+  ListDropPosition,
   ListColumnWidth,
   ListHeaderColumnProps,
   ListHeaderProps,

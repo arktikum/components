@@ -30,7 +30,7 @@ import '@arktikum/components-react/styles.css'
 - `List` — generic scrollable list that fills its flex parent, e.g. a `Sidebar`; `header` takes a `ListHeader`; `emptyPlaceholder` is shown when there are no items
 - `ListHeader` — header of a `List` with an optional `title` and `actions`; `children` are the column names on the second line; the height is always the same
 - `ListHeaderColumn` — column title of a `ListHeader`; give it the same `width` as the `ListItemColumn`s below it
-- `ListItem` — presentational list row with selection, editing, drag-and-drop and expand/collapse support; pass `onNavigate` to render the name as a link; `children` are rendered between the name and the icon; `menuItems` takes `MenuItem`s, and the button of their menu replaces the icon while the row is hovered
+- `ListItem` — presentational list row with selection, editing, drag-and-drop and expand/collapse support; `dropPosition` shows where a dragged row lands: `'before'`, `'after'` or `'inside'` it; pass `onNavigate` to render the name as a link; `children` are rendered between the name and the icon; `menuItems` takes `MenuItem`s, and the button of their menu replaces the icon while the row is hovered
 - `ListItemBase` — the same row without the name, icon and editing; `children` are its content, `trailing` is rendered at the right side regardless of `level`
 - `ListItemColumn` — column of a `ListItem`; `width` is a number in px, `'20%'` of the row or `'1fr'` of the free space, which is shared with the name (`1fr`)
 - `Logo` — logo image in two sizes (defaults to the Arktikum mark, also exported as `arktikumLogo`)

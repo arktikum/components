@@ -3,7 +3,7 @@ import type { DragEvent, MouseEvent, ReactNode } from 'react'
 import { ChevronIcon } from '@/components/icons/index.ts'
 import { cx } from '@/utils/classNames.ts'
 
-import type { ListItemId } from './List.tsx'
+import type { ListDropPosition, ListItemId } from './List.tsx'
 
 import styles from './ListItem.module.css'
 
@@ -14,7 +14,7 @@ export interface ListItemBaseProps {
   isSelected: boolean
   isCollapsed: boolean
   hasChildren: boolean
-  dropPosition?: 'before' | 'after' | null
+  dropPosition?: ListDropPosition | null
   children?: ReactNode
   /** Rendered at the right side. Unlike `children`, its position doesn't depend on `level`. */
   trailing?: ReactNode
@@ -52,7 +52,8 @@ export function ListItemBase({
         styles.row,
         isSelected && styles.selected,
         dropPosition === 'before' && styles.dropBefore,
-        dropPosition === 'after' && styles.dropAfter
+        dropPosition === 'after' && styles.dropAfter,
+        dropPosition === 'inside' && styles.dropInside
       )}
       style={y !== undefined ? { position: 'absolute', top: y, left: 0, right: 0 } : undefined}
       draggable={draggable}

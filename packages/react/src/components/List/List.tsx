@@ -8,16 +8,18 @@ import styles from './List.module.css'
 
 export type ListItemId = string | number
 
+export type ListDropPosition = 'before' | 'after' | 'inside'
+
 export interface DropIndicator {
   /** Id of the item the indicator is anchored to (matches `getItemId`). */
   itemId: ListItemId
-  /** Render the indicator before or after the anchored item. */
-  position: 'before' | 'after'
+  /** Render the indicator before or after the anchored item, or around it. */
+  position: ListDropPosition
 }
 
 export interface ListRenderMeta {
   /** Drop position for this item, or `null` when it is not a drop target. */
-  dropPosition: 'before' | 'after' | null
+  dropPosition: ListDropPosition | null
 }
 
 export interface ListProps<T> {

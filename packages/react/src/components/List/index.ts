@@ -1,5 +1,5 @@
 export { List } from './List.tsx'
-export type { DropIndicator, ListItemId, ListProps, ListRenderMeta } from './List.tsx'
+export type { DropIndicator, ListDropPosition, ListItemId, ListProps, ListRenderMeta } from './List.tsx'
 
 export type { ListColumnWidth } from './ListColumn.tsx'
 
