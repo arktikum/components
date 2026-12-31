@@ -5,13 +5,13 @@ Reusable React UI components for Arktikum.
 ## Usage
 
 ```tsx
-import { Button, Checkbox, ChevronsUpDownIcon, ColorIndicator, DateInput, DateRangeRows, Dialog, DotIndicator, EmptyPlaceholder, FormLayout, FormRow, GroupButton, IconButton, Input, LinkIcon, List, ListHeader, ListHeaderColumn, ListItem, ListItemBase, ListItemColumn, Logo, Menu, MenuContent, MenuItem, Popover, Select, Separator, Sidebar, Switcher, SwitcherItem, Textarea, ValueInput } from '@arktikum/components-react'
+import { Button, Checkbox, ChevronsUpDownIcon, ColorIndicator, DateInput, DateRangeRows, Dialog, DotIndicator, EmptyPlaceholder, FormLayout, FormRow, GroupButton, IconButton, Input, LinkIcon, List, ListHeader, ListHeaderColumn, ListItem, ListItemBase, ListItemColumn, Logo, Menu, MenuContent, MenuItem, MenuSection, Popover, Select, Separator, Sidebar, Switcher, SwitcherItem, Textarea, ValueInput } from '@arktikum/components-react'
 import '@arktikum/components-react/styles.css'
 ```
 
 ## Components
 
-- `Button` — link and icon button variants
+- `Button` — button with the variants `'primary'`, `'link'` and `'icon'`; the colors of the primary one are `--ark-button-primary-bg` and `--ark-button-primary-color`
 - `Checkbox` — native checkbox in the given `color`, `--ark-checkbox-color` of the theme by default; `children` are its label (without them pass `aria-label`); `indicatorColor` shows a `DotIndicator` at the right side
 - `ColorIndicator` — small two-tone circle in the given `color`; without `color` it is a neutral outlined circle, e.g. for finished items
 - `DateInput` — edits a `Date` in the local time; `withTime` adds a time input; `label` is the name for screen readers
@@ -35,7 +35,8 @@ import '@arktikum/components-react/styles.css'
 - `ListItemColumn` — column of a `ListItem`; `width` is a number in px, `'20%'` of the row or `'1fr'` of the free space, which is shared with the name (`1fr`)
 - `Logo` — logo image in two sizes (defaults to the Arktikum mark, also exported as `arktikumLogo`)
 - `Menu` — menu with a configurable trigger: `renderTrigger={(props) => <Button {...props}>Actions</Button>}`; closes after a click on an item, supports the arrow keys, Home and End
-- `MenuItem` — action of a menu with an optional `icon`; use `onClick` and `disabled` as in a button
+- `MenuItem` — action of a menu with an optional `icon` and `shortcut`; use `onClick` and `disabled` as in a button. `shortcut` is only shown at the right, e.g. `⌘E`, and the app handles the keys itself
+- `MenuSection` — group of `MenuItem`s with an optional `title`, separated from the items above it with a line
 - `MenuContent` — opened menu without a trigger, e.g. for a context menu: `anchor={new DOMRect(e.clientX, e.clientY)}`
 - `Popover` — panel at an `anchor` (an element or a `DOMRect`), open while it is rendered, `placement` is `'below'` or `'beside'`; `onClose` is called on Escape and on a press outside; pass `aria-label`, and `role="menu"` for menus
 - `Select` — styled native select; `variant="open"` removes the border and the background until hovered; `width`: `'default'`, `'fullWidth'`, `'fitContent'` or a number in px; `divider` separates the value from the chevron; `selectedLabel` replaces the displayed value (e.g. a short form); `icon` replaces the default chevron, e.g. `icon={<ChevronsUpDownIcon />}`

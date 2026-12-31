@@ -155,6 +155,7 @@ export function App() {
               </Button>
             </GroupButton>
             <Button>Apply</Button>
+            <Button variant="primary">Primary</Button>
             <PopupsExample />
             <MenuExample />
             <FormExample />

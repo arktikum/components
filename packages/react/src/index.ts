@@ -77,8 +77,14 @@ export type { SidebarIconProps, ThemeIconProps } from '@/components/icons/index.
 export { Logo, arktikumLogo } from '@/components/Logo/index.ts'
 export type { LogoProps } from '@/components/Logo/index.ts'
 
-export { Menu, MenuContent, MenuItem } from '@/components/Menu/index.ts'
-export type { MenuContentProps, MenuItemProps, MenuProps, MenuTriggerProps } from '@/components/Menu/index.ts'
+export { Menu, MenuContent, MenuItem, MenuSection } from '@/components/Menu/index.ts'
+export type {
+  MenuContentProps,
+  MenuItemProps,
+  MenuProps,
+  MenuSectionProps,
+  MenuTriggerProps,
+} from '@/components/Menu/index.ts'
 
 export { Popover } from '@/components/Popover/index.ts'
 export type { PopoverPlacement, PopoverProps } from '@/components/Popover/index.ts'

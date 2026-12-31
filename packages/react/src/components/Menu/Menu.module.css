@@ -30,10 +30,37 @@ button.item:focus {
 
 button.item:disabled {
   color: var(--ark-text-muted);
-  cursor: default;
+
+  /* Browsers don't always report the pointer over disabled buttons, so the menu gets its events instead */
+  pointer-events: none;
 }
 
 .item > svg {
   flex: none;
   color: var(--ark-icon-color);
+}
+
+.shortcut {
+  margin-left: auto;
+  padding-left: 16px;
+  color: var(--ark-text-muted);
+  font: inherit;
+}
+
+.section {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+
+* + .section {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--ark-separator);
+}
+
+.sectionTitle {
+  padding: 4px 10px;
+  color: var(--ark-text-muted);
+  font-size: 11px;
 }

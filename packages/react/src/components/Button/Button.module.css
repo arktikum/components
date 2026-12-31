@@ -27,6 +27,18 @@ button.button:hover {
   color: var(--ark-button-color-hover);
 }
 
+button.primary,
+button.primary:hover {
+  background: var(--ark-button-primary-bg);
+  border-color: transparent;
+  color: var(--ark-button-primary-color);
+}
+
+/* Depends on the color, so that only one variable has to be changed */
+button.primary:hover {
+  background: color-mix(in srgb, var(--ark-button-primary-bg) 85%, transparent);
+}
+
 button.link {
   justify-content: flex-start;
   gap: 6px;

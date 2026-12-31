@@ -32,6 +32,8 @@
   --ark-button-border-hover: rgb(255 255 255 / 0.22);
   --ark-button-color: var(--ark-text-secondary);
   --ark-button-color-hover: var(--ark-text);
+  --ark-button-primary-bg: var(--ark-text);
+  --ark-button-primary-color: var(--ark-surface);
 
   /* Input */
   --ark-color-scheme: dark;

@@ -1,4 +1,4 @@
-import type { KeyboardEvent } from 'react'
+import type { KeyboardEvent, PointerEvent } from 'react'
 
 import { useLayoutEffect, useRef } from 'react'
 
@@ -39,6 +39,12 @@ export function MenuContent({ className, onClose, onKeyDown, children, ...props 
     e.stopPropagation()
   }
 
+  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    const item = getItems(e.currentTarget).find((it) => it.contains(e.target as Node))
+    const target = item ?? e.currentTarget
+    target.focus({ preventScroll: true })
+  }
+
   return (
     <Popover
       ref={ref}
@@ -46,6 +52,7 @@ export function MenuContent({ className, onClose, onKeyDown, children, ...props 
       role="menu"
       onClose={onClose}
       onKeyDown={handleKeyDown}
+      onPointerMove={handlePointerMove}
       onPointerLeave={(e) => e.currentTarget.focus({ preventScroll: true })}
       // The menu may be inside of a clickable element, e.g. a list item
       onClick={(e) => e.stopPropagation()}

@@ -9,9 +9,11 @@ import { CloseMenuContext } from './MenuContext.ts'
 
 export interface MenuItemProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon?: ReactNode
+  /** Only shown, e.g. `⌘E`. Handling the keys is up to the app, because the item exists only in the opened menu. */
+  shortcut?: string
 }
 
-export function MenuItem({ icon, className, onClick, children, ...props }: MenuItemProps) {
+export function MenuItem({ icon, shortcut, className, onClick, children, ...props }: MenuItemProps) {
   const closeMenu = useContext(CloseMenuContext)
 
   return (
@@ -24,11 +26,11 @@ export function MenuItem({ icon, className, onClick, children, ...props }: MenuI
         onClick?.(e)
         closeMenu()
       }}
-      onPointerMove={(e) => e.currentTarget.focus({ preventScroll: true })}
       {...props}
     >
       {icon}
       {children}
+      {shortcut && <kbd className={styles.shortcut}>{shortcut}</kbd>}
     </button>
   )
 }

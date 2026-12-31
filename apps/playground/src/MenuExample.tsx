@@ -5,6 +5,7 @@ import {
   IconButton,
   Menu,
   MenuItem,
+  MenuSection,
   MoreIcon,
   PlusIcon,
   TrashIcon,
@@ -22,24 +23,35 @@ export function MenuExample() {
           </Button>
         )}
       >
-        <MenuItem
-          icon={<EditIcon />}
-          onClick={() => window.alert('Edit')}
-        >
-          Edit
-        </MenuItem>
-        <MenuItem
-          icon={<PlusIcon />}
-          disabled
-        >
-          Add subtask
-        </MenuItem>
-        <MenuItem
-          icon={<TrashIcon />}
-          onClick={() => window.alert('Delete')}
-        >
-          Delete
-        </MenuItem>
+        <MenuSection>
+          <MenuItem
+            icon={<EditIcon />}
+            shortcut="⌘E"
+            onClick={() => window.alert('Edit')}
+          >
+            Edit
+          </MenuItem>
+          <MenuItem
+            icon={<PlusIcon />}
+            shortcut="⌘N"
+            disabled
+          >
+            Add subtask
+          </MenuItem>
+        </MenuSection>
+        <MenuSection title="Move">
+          <MenuItem shortcut="⌥⇧→">Indent</MenuItem>
+          <MenuItem shortcut="⌥⇧←">Outdent</MenuItem>
+        </MenuSection>
+        <MenuSection>
+          <MenuItem
+            icon={<TrashIcon />}
+            shortcut="⌫"
+            onClick={() => window.alert('Delete')}
+          >
+            Delete
+          </MenuItem>
+        </MenuSection>
       </Menu>
       <Menu
         aria-label="Export"

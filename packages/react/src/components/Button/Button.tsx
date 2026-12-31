@@ -1,18 +1,17 @@
 import type { ButtonHTMLAttributes } from 'react'
 
+import { cx } from '@/utils/classNames.ts'
+
 import styles from './Button.module.css'
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'link' | 'icon'
+  variant?: 'primary' | 'link' | 'icon'
 }
 
 export function Button({ className, type = 'button', variant, ...props }: ButtonProps) {
-  const variantClass = variant ? (variant === 'icon' ? styles.icon : styles.link) : undefined
-  const classes = [styles.button, variantClass, className].filter(Boolean).join(' ')
-
   return (
     <button
-      className={classes}
+      className={cx(styles.button, variant && styles[variant], className)}
       type={type}
       {...props}
     />

@@ -6,3 +6,6 @@ export type { MenuContentProps } from './MenuContent.tsx'
 
 export { MenuItem } from './MenuItem.tsx'
 export type { MenuItemProps } from './MenuItem.tsx'
+
+export { MenuSection } from './MenuSection.tsx'
+export type { MenuSectionProps } from './MenuSection.tsx'
