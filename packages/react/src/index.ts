@@ -10,6 +10,9 @@ export type { CheckboxProps } from '@/components/Checkbox/index.ts'
 export { ColorIndicator } from '@/components/ColorIndicator/index.ts'
 export type { ColorIndicatorProps } from '@/components/ColorIndicator/index.ts'
 
+export { Dialog } from '@/components/Dialog/index.ts'
+export type { DialogProps } from '@/components/Dialog/index.ts'
+
 export { DotIndicator } from '@/components/DotIndicator/index.ts'
 export type { DotIndicatorProps } from '@/components/DotIndicator/index.ts'
 
@@ -45,20 +48,31 @@ export type { IHistory, IHistoryAction, IWritableHistory } from './history/histo
 export {
   ChevronIcon,
   ChevronsUpDownIcon,
+  CloseIcon,
   CollapseIcon,
   CriticalPathIcon,
   CriticalPathOutlineIcon,
+  EditIcon,
   ExpandIcon,
   GitHubIcon,
+  MoreIcon,
+  PlusIcon,
   SidebarIcon,
   ThemeIcon,
   TodayFocusIcon,
   TodayIcon,
+  TrashIcon,
 } from '@/components/icons/index.ts'
 export type { SidebarIconProps, ThemeIconProps } from '@/components/icons/index.ts'
 
 export { Logo, arktikumLogo } from '@/components/Logo/index.ts'
 export type { LogoProps } from '@/components/Logo/index.ts'
+
+export { Menu, MenuContent, MenuItem } from '@/components/Menu/index.ts'
+export type { MenuContentProps, MenuItemProps, MenuProps, MenuTriggerProps } from '@/components/Menu/index.ts'
+
+export { Popover } from '@/components/Popover/index.ts'
+export type { PopoverPlacement, PopoverProps } from '@/components/Popover/index.ts'
 
 export { Select } from '@/components/Select/index.ts'
 export type { SelectProps, SelectVariant, SelectWidth } from '@/components/Select/index.ts'

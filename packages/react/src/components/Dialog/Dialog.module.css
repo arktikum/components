@@ -1,0 +1,41 @@
+/* No specificity, so that `className` can override it regardless of the order of the styles */
+:where(.dialog) {
+  width: 280px;
+}
+
+.dialog {
+  box-sizing: border-box;
+  max-width: calc(100% - 16px);
+  max-height: calc(100% - 16px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  background: var(--ark-surface);
+  border: 1px solid var(--ark-separator);
+  border-radius: 12px;
+  box-shadow: var(--ark-popover-shadow);
+
+  /* It is rendered inside of its opener, e.g. a header, and must not look like it */
+  color: var(--ark-text);
+  font-weight: normal;
+  letter-spacing: normal;
+  white-space: normal;
+  cursor: auto;
+}
+
+.dialog::backdrop {
+  background: rgba(24, 24, 27, 0.24);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+}
+
+.title {
+  padding: 0 2px 8px;
+  font-size: 14px;
+  font-weight: 600;
+}

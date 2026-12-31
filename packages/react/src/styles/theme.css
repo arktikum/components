@@ -51,6 +51,9 @@
   --ark-separator: var(--ark-button-border);
   --ark-separator-bold: var(--ark-button-border-hover);
 
+  /* Popover */
+  --ark-popover-shadow: 0 2px 6px rgba(16, 24, 40, 0.06), 0 16px 40px rgba(16, 24, 40, 0.16);
+
   /* Motion */
   --ark-duration-fast: 120ms;
   --ark-duration-normal: 200ms;

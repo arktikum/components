@@ -1,13 +1,16 @@
 import {
   CollapseIcon,
   DotIndicator,
+  EditIcon,
   EmptyPlaceholder,
   IconButton,
   List,
   ListHeader,
   ListItem,
   type ListItemId,
+  MenuItem,
   Sidebar,
+  TrashIcon,
 } from '@arktikum/components-react'
 import { type MouseEvent, useCallback, useState } from 'react'
 
@@ -45,6 +48,7 @@ interface ListExampleProps {
 export function ListExample({ initialTasks = INITIAL_TASKS, onCollapse }: ListExampleProps) {
   const [tasks, setTasks] = useState(initialTasks)
   const [selectedId, setSelectedId] = useState<ListItemId | null>(null)
+  const [editingId, setEditingId] = useState<ListItemId | null>(null)
 
   const handleAdd = useCallback(() => {
     setTasks((current) => {
@@ -56,6 +60,15 @@ export function ListExample({ initialTasks = INITIAL_TASKS, onCollapse }: ListEx
   const handleSelect = useCallback((id: ListItemId) => {
     setSelectedId(id)
   }, [])
+
+  const handleRename = useCallback((id: ListItemId, name: string) => {
+    setTasks((current) => current.map((task) => (task.id === id ? { ...task, name } : task)))
+    setEditingId(null)
+  }, [])
+
+  const handleCancelRename = useCallback(() => setEditingId(null), [])
+
+  const handleDelete = (id: number) => setTasks((current) => current.filter((task) => task.id !== id))
 
   const handleNavigate = useCallback((id: ListItemId, e: MouseEvent) => {
     e.stopPropagation()
@@ -107,15 +120,31 @@ export function ListExample({ initialTasks = INITIAL_TASKS, onCollapse }: ListEx
                 />
               )
             }
+            menuItems={
+              <>
+                <MenuItem
+                  icon={<EditIcon />}
+                  onClick={() => setEditingId(task.id)}
+                >
+                  Rename
+                </MenuItem>
+                <MenuItem
+                  icon={<TrashIcon />}
+                  onClick={() => handleDelete(task.id)}
+                >
+                  Delete
+                </MenuItem>
+              </>
+            }
             isSelected={selectedId === task.id}
-            isEditing={false}
+            isEditing={editingId === task.id}
             isCollapsed={false}
             hasChildren={false}
             onClick={handleSelect}
             onNavigate={handleNavigate}
             onToggleCollapse={noop}
-            onCommitEdit={noop}
-            onCancelEdit={noop}
+            onCommitEdit={handleRename}
+            onCancelEdit={handleCancelRename}
           />
         )}
       />

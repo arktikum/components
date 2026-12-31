@@ -40,4 +40,7 @@
   /* Indicator */
   --ark-indicator-neutral-bg: rgb(85 85 85 / 0.42);
   --ark-indicator-neutral-border: rgb(153 153 153 / 0.7);
+
+  /* Popover */
+  --ark-popover-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 16px 48px rgba(0, 0, 0, 0.6);
 }

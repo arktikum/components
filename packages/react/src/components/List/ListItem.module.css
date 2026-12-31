@@ -27,11 +27,36 @@
 
 /* Rows without an icon keep the space, so that the columns of all rows are aligned */
 .icon {
+  position: relative;
   display: flex;
   flex: none;
   align-items: center;
   justify-content: flex-end;
   min-width: 20px;
+}
+
+.replaceableIcon {
+  display: flex;
+  align-items: center;
+}
+
+/* Its center is above the center of an indicator */
+button.menuButton {
+  position: absolute;
+  right: -5px;
+  opacity: 0;
+}
+
+.row:hover .menuButton,
+.menuButton:focus-visible,
+.menuButton[aria-expanded='true'] {
+  opacity: 1;
+}
+
+.row:hover .replaceableIcon,
+.replaceableIcon:has(+ .menuButton:focus-visible),
+.replaceableIcon:has(+ .menuButton[aria-expanded='true']) {
+  visibility: hidden;
 }
 
 .row:hover .content {

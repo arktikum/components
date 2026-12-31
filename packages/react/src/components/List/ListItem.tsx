@@ -7,10 +7,13 @@ import type { ListItemBaseProps } from './ListItemBase.tsx'
 
 import styles from './ListItem.module.css'
 import { ListItemBase } from './ListItemBase.tsx'
+import { ListItemMenu } from './ListItemMenu.tsx'
 
 export interface ListItemProps extends Omit<ListItemBaseProps, 'trailing'> {
   name?: string
   icon?: ReactNode
+  /** `MenuItem`s of the menu whose button replaces `icon` while the row is hovered. */
+  menuItems?: ReactNode
   /** Rendered between `name` and `icon`, for example `ListItemColumn`s. */
   children?: ReactNode
   isEditing: boolean
@@ -26,6 +29,7 @@ export interface ListItemProps extends Omit<ListItemBaseProps, 'trailing'> {
 export const ListItem = memo(function ListItem({
   name,
   icon,
+  menuItems,
   children,
   isEditing,
   onNavigate,
@@ -68,11 +72,21 @@ export const ListItem = memo(function ListItem({
     [id, onCommitEdit]
   )
 
+  const hasMenu = menuItems !== undefined && !isEditing
+  const iconWithMenu = hasMenu ? (
+    <>
+      <span className={styles.replaceableIcon}>{icon}</span>
+      <ListItemMenu label={name}>{menuItems}</ListItemMenu>
+    </>
+  ) : (
+    icon
+  )
+
   const trailing =
-    children !== undefined ? (
+    children !== undefined || hasMenu ? (
       <>
         {children}
-        <span className={styles.icon}>{icon}</span>
+        <span className={styles.icon}>{iconWithMenu}</span>
       </>
     ) : (
       !isEditing && icon

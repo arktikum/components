@@ -33,6 +33,8 @@ import { CheckboxExample } from './CheckboxExample.tsx'
 import { GridExample } from './GridExample.tsx'
 import { ListColumnsExample } from './ListColumnsExample.tsx'
 import { ListExample } from './ListExample.tsx'
+import { MenuExample } from './MenuExample.tsx'
+import { PopupsExample } from './PopupsExample.tsx'
 
 import '@arktikum/components-react/styles.css'
 import '@arktikum/components-site/styles.css'
@@ -152,6 +154,8 @@ export function App() {
               </Button>
             </GroupButton>
             <Button>Apply</Button>
+            <PopupsExample />
+            <MenuExample />
             <Select
               value={headerUnit}
               width="fitContent"

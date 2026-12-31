@@ -1,12 +1,15 @@
 import {
   DotIndicator,
+  EditIcon,
   List,
   ListHeader,
   ListHeaderColumn,
   ListItem,
   ListItemColumn,
   type ListItemId,
+  MenuItem,
   Sidebar,
+  TrashIcon,
 } from '@arktikum/components-react'
 import { useState } from 'react'
 
@@ -36,7 +39,16 @@ const COLUMN_WIDTHS = { start: 64, end: '18%', progress: '0.4fr' } as const
 const noop = () => {}
 
 export function ListColumnsExample() {
+  const [tasks, setTasks] = useState(TASKS)
   const [selectedId, setSelectedId] = useState<ListItemId | null>(null)
+  const [editingId, setEditingId] = useState<ListItemId | null>(null)
+
+  const handleRename = (id: ListItemId, name: string) => {
+    setTasks((current) => current.map((task) => (task.id === id ? { ...task, name } : task)))
+    setEditingId(null)
+  }
+
+  const handleDelete = (id: number) => setTasks((current) => current.filter((task) => task.id !== id))
 
   return (
     <Sidebar
@@ -52,28 +64,49 @@ export function ListColumnsExample() {
             <ListHeaderColumn width={COLUMN_WIDTHS.progress}>Progress</ListHeaderColumn>
           </ListHeader>
         }
-        items={TASKS}
+        items={tasks}
         getItemId={(task) => task.id}
-        renderItem={(task, index) => (
-          <ListItem
-            id={task.id}
-            level={task.level}
-            name={task.name}
-            icon={task.color && <DotIndicator color={task.color} />}
-            isSelected={selectedId === task.id}
-            isEditing={false}
-            isCollapsed={false}
-            hasChildren={(TASKS[index + 1]?.level ?? 0) > task.level}
-            onClick={setSelectedId}
-            onToggleCollapse={noop}
-            onCommitEdit={noop}
-            onCancelEdit={noop}
-          >
-            <ListItemColumn width={COLUMN_WIDTHS.start}>{task.start}</ListItemColumn>
-            <ListItemColumn width={COLUMN_WIDTHS.end}>{task.end}</ListItemColumn>
-            <ListItemColumn width={COLUMN_WIDTHS.progress}>{task.progress}%</ListItemColumn>
-          </ListItem>
-        )}
+        renderItem={(task, index) => {
+          const hasChildren = (tasks[index + 1]?.level ?? 0) > task.level
+
+          return (
+            <ListItem
+              id={task.id}
+              level={task.level}
+              name={task.name}
+              icon={task.color && <DotIndicator color={task.color} />}
+              menuItems={
+                <>
+                  <MenuItem
+                    icon={<EditIcon />}
+                    onClick={() => setEditingId(task.id)}
+                  >
+                    Rename
+                  </MenuItem>
+                  <MenuItem
+                    icon={<TrashIcon />}
+                    disabled={hasChildren}
+                    onClick={() => handleDelete(task.id)}
+                  >
+                    Delete
+                  </MenuItem>
+                </>
+              }
+              isSelected={selectedId === task.id}
+              isEditing={editingId === task.id}
+              isCollapsed={false}
+              hasChildren={hasChildren}
+              onClick={setSelectedId}
+              onToggleCollapse={noop}
+              onCommitEdit={handleRename}
+              onCancelEdit={() => setEditingId(null)}
+            >
+              <ListItemColumn width={COLUMN_WIDTHS.start}>{task.start}</ListItemColumn>
+              <ListItemColumn width={COLUMN_WIDTHS.end}>{task.end}</ListItemColumn>
+              <ListItemColumn width={COLUMN_WIDTHS.progress}>{task.progress}%</ListItemColumn>
+            </ListItem>
+          )
+        }}
       />
     </Sidebar>
   )
