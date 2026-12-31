@@ -39,6 +39,9 @@
   --ark-button-color: var(--ark-text-secondary);
   --ark-button-color-hover: var(--ark-text);
 
+  /* Input */
+  --ark-color-scheme: light;
+
   /* Checkbox */
   --ark-checkbox-color: #404040;
   --ark-checkbox-check-color: #ffffff;

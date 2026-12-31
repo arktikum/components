@@ -1,0 +1,14 @@
+.date {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+.time {
+  flex: 0 1 auto;
+  width: auto;
+}
+
+.number {
+  flex: none;
+  width: 48px;
+}

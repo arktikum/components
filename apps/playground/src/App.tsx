@@ -30,6 +30,7 @@ import { useCallback, useLayoutEffect, useMemo, useState, type ChangeEvent } fro
 
 import styles from './App.module.css'
 import { CheckboxExample } from './CheckboxExample.tsx'
+import { FormExample } from './FormExample.tsx'
 import { GridExample } from './GridExample.tsx'
 import { ListColumnsExample } from './ListColumnsExample.tsx'
 import { ListExample } from './ListExample.tsx'
@@ -156,6 +157,7 @@ export function App() {
             <Button>Apply</Button>
             <PopupsExample />
             <MenuExample />
+            <FormExample />
             <Select
               value={headerUnit}
               width="fitContent"

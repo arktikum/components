@@ -1,0 +1,40 @@
+/* No specificity, so that `className` can override it regardless of the order of the styles */
+:where(.input) {
+  width: 100%;
+}
+
+/* The types make the selectors stronger than the styles of the host app, e.g. Obsidian */
+input.input,
+textarea.input {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  padding: 0 7px;
+  background: var(--ark-button-bg);
+  border: 1px solid var(--ark-button-border);
+  border-radius: 6px;
+  box-shadow: none;
+  color: var(--ark-text);
+  color-scheme: var(--ark-color-scheme);
+  font: inherit;
+  font-size: var(--ark-font-size);
+  outline: none;
+}
+
+input.input:focus,
+textarea.input:focus {
+  border-color: var(--ark-accent);
+  box-shadow: none;
+}
+
+.input::placeholder {
+  color: var(--ark-text-muted);
+}
+
+textarea.input {
+  height: 56px;
+  padding: 5px 7px;
+  line-height: 1.4;
+  resize: vertical;
+}

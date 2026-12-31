@@ -22,6 +22,8 @@
     "dev:pckg": "NODE_ENV=development vite build",
     "build": "nx build:pckg @arktikum/components-react",
     "build:pckg": "NODE_ENV=production vite build",
+    "test": "nx test:pckg @arktikum/components-react",
+    "test:pckg": "vitest run",
     "lint": "eslint . --fix",
     "lint:check": "eslint ."
   },
@@ -58,6 +60,7 @@
     "typescript": "5.8.3",
     "vite": "catalog:",
     "vite-plugin-checker": "catalog:",
-    "vite-plugin-dts": "catalog:"
+    "vite-plugin-dts": "catalog:",
+    "vitest": "catalog:"
   }
 }

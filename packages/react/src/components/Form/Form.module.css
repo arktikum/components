@@ -1,0 +1,26 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(72px, max-content) minmax(0, 1fr);
+  gap: 8px;
+  color: var(--ark-text);
+  font-size: var(--ark-font-size);
+}
+
+/* The cells belong to the grid of the layout, so the labels of all rows have the same width */
+.row {
+  display: contents;
+}
+
+/* As high as one line of a control, so it is aligned with the first line of a high value */
+.label {
+  color: var(--ark-text-secondary);
+  line-height: 24px;
+}
+
+.value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 24px;
+}

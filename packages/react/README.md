@@ -5,7 +5,7 @@ Reusable React UI components for Arktikum.
 ## Usage
 
 ```tsx
-import { Button, Checkbox, ChevronsUpDownIcon, ColorIndicator, Dialog, DotIndicator, EmptyPlaceholder, GroupButton, IconButton, LinkIcon, List, ListHeader, ListHeaderColumn, ListItem, ListItemBase, ListItemColumn, Logo, Menu, MenuContent, MenuItem, Popover, Select, Separator, Sidebar, Switcher, SwitcherItem } from '@arktikum/components-react'
+import { Button, Checkbox, ChevronsUpDownIcon, ColorIndicator, DateInput, DateRangeRows, Dialog, DotIndicator, EmptyPlaceholder, FormLayout, FormRow, GroupButton, IconButton, Input, LinkIcon, List, ListHeader, ListHeaderColumn, ListItem, ListItemBase, ListItemColumn, Logo, Menu, MenuContent, MenuItem, Popover, Select, Separator, Sidebar, Switcher, SwitcherItem, Textarea, ValueInput } from '@arktikum/components-react'
 import '@arktikum/components-react/styles.css'
 ```
 
@@ -14,11 +14,17 @@ import '@arktikum/components-react/styles.css'
 - `Button` — link and icon button variants
 - `Checkbox` — native checkbox in the given `color`, `--ark-checkbox-color` of the theme by default; `children` are its label (without them pass `aria-label`); `indicatorColor` shows a `DotIndicator` at the right side
 - `ColorIndicator` — small two-tone circle in the given `color`; without `color` it is a neutral outlined circle, e.g. for finished items
+- `DateInput` — edits a `Date` in the local time; `withTime` adds a time input; `label` is the name for screen readers
+- `DateRangeRows` — `FormRow`s for the start, the end and "All day" of a `DateRange`; the end is exclusive: January 5 without a time ends on January 6 at 00:00
 - `Dialog` — modal dialog with a `title`, open while it is rendered; `onClose` is called on Escape and on a click outside
 - `DotIndicator` — small dot with a halo in the given `color`, e.g. to mark a category (pass `title`)
 - `EmptyPlaceholder` — message centered in its container, with an optional `title`
+- `FormLayout` — two columns, for the labels and the values of `FormRow`s
+- `FormRow` — `label` and value (`children`) in a `FormLayout`; `htmlFor` takes the id of the control
 - `GroupButton` — joins several `Button`s under one border with dividers between them (pass `aria-label`)
 - `IconButton` — compact borderless button for a single icon (pass `aria-label` or `title`); set `checked` to use it as a toggle
+- `Input`, `Textarea` — styled native controls that fill their row
+- `ValueInput` — input of the `type` `'date'`, `'time'` or `'number'`; `onChange` gets only complete and valid values, so typing isn't interrupted (pass `aria-label`)
 - `LinkIcon` — link wrapping a single icon, opens in a new tab by default (pass `aria-label` or `title`)
 - `Switcher`, `SwitcherItem` — shadcn-style tab list (no content) with a sliding active background
 - `List` — generic scrollable list that fills its flex parent, e.g. a `Sidebar`; `header` takes a `ListHeader`; `emptyPlaceholder` is shown when there are no items
