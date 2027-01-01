@@ -93,8 +93,9 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(function Popover
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e)
     if (e.key === 'Escape') {
-      // Otherwise it could also close what is below the popover
+      // Otherwise it could also close what is below the popover, and the browser would close a dialog
       e.stopPropagation()
+      e.preventDefault()
       onClose()
     }
   }
