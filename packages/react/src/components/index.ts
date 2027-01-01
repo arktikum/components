@@ -50,10 +50,12 @@ export type {
 } from './List/index.ts'
 
 export {
+  CalendarIcon,
   ChevronIcon,
   ChevronsUpDownIcon,
   CloseIcon,
   CollapseIcon,
+  ColumnsIcon,
   CriticalPathIcon,
   CriticalPathOutlineIcon,
   EditIcon,

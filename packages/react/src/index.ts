@@ -56,10 +56,12 @@ export { createHistory } from './history/history.ts'
 export type { IHistory, IHistoryAction, IWritableHistory } from './history/history.ts'
 
 export {
+  CalendarIcon,
   ChevronIcon,
   ChevronsUpDownIcon,
   CloseIcon,
   CollapseIcon,
+  ColumnsIcon,
   CriticalPathIcon,
   CriticalPathOutlineIcon,
   EditIcon,

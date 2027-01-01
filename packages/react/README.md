@@ -42,5 +42,5 @@ import '@arktikum/components-react/styles.css'
 - `Select` — styled native select; `variant="open"` removes the border and the background until hovered; `width`: `'default'`, `'fullWidth'`, `'fitContent'` or a number in px; `divider` separates the value from the chevron; `selectedLabel` replaces the displayed value (e.g. a short form); `icon` replaces the default chevron, e.g. `icon={<ChevronsUpDownIcon />}`
 - `Separator` — inline vertical separator; `spaceLeft` and `spaceRight` take `SMALL`, `MEDIUM`, `LARGE` or a number of pixels
 - `Sidebar` — panel for a `List` or other content, resizable by its right edge between `minWidth` and `maxWidth`; `variant="island"` adds a border and round corners
-- `ChevronIcon`, `ChevronsUpDownIcon`, `CloseIcon`, `CollapseIcon`, `CriticalPathIcon`, `CriticalPathOutlineIcon`, `EditIcon`, `ExpandIcon`, `GitHubIcon`, `MoreIcon`, `PlusIcon`, `TodayFocusIcon`, `TodayIcon`, `TrashIcon` — small inline SVG icons
+- `CalendarIcon`, `ChevronIcon`, `ChevronsUpDownIcon`, `CloseIcon`, `CollapseIcon`, `ColumnsIcon`, `CriticalPathIcon`, `CriticalPathOutlineIcon`, `EditIcon`, `ExpandIcon`, `GitHubIcon`, `MoreIcon`, `PlusIcon`, `TodayFocusIcon`, `TodayIcon`, `TrashIcon` — small inline SVG icons
 - `SidebarIcon` (`open`), `ThemeIcon` (`variant`: `sun` or `moon`) — icons that animate between their states; keep them mounted and change the prop

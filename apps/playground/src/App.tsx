@@ -1,6 +1,8 @@
 import {
   Button,
+  CalendarIcon,
   ChevronsUpDownIcon,
+  ColumnsIcon,
   CriticalPathIcon,
   CriticalPathOutlineIcon,
   GroupButton,
@@ -234,6 +236,12 @@ export function App() {
             </IconButton>
             <IconButton title="Go to today">
               <TodayFocusIcon />
+            </IconButton>
+            <IconButton title="Date format">
+              <CalendarIcon />
+            </IconButton>
+            <IconButton title="Columns">
+              <ColumnsIcon />
             </IconButton>
             <IconButton
               onClick={toggleCriticalPath}
