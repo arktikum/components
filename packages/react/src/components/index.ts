@@ -91,3 +91,6 @@ export type { SidebarProps } from './Sidebar/index.ts'
 
 export { Switcher, SwitcherItem } from './Switcher/index.ts'
 export type { SwitcherItemProps, SwitcherProps } from './Switcher/index.ts'
+
+export { ToastProvider, useToast } from './Toast/index.ts'
+export type { ShowToast, ToastOptions, ToastProviderProps } from './Toast/index.ts'

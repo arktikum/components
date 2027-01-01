@@ -38,6 +38,7 @@ import { ListColumnsExample } from './ListColumnsExample.tsx'
 import { ListExample } from './ListExample.tsx'
 import { MenuExample } from './MenuExample.tsx'
 import { PopupsExample } from './PopupsExample.tsx'
+import { ToastExample } from './ToastExample.tsx'
 
 import '@arktikum/components-react/styles.css'
 import '@arktikum/components-site/styles.css'
@@ -161,6 +162,7 @@ export function App() {
             <PopupsExample />
             <MenuExample />
             <FormExample />
+            <ToastExample />
             <Select
               value={headerUnit}
               width="fitContent"
