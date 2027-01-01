@@ -57,4 +57,5 @@
 .columns,
 .header:has(.columns) + * {
   scrollbar-gutter: stable;
+  scrollbar-width: thin;
 }

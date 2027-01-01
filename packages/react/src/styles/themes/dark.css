@@ -35,6 +35,9 @@
   --ark-button-primary-bg: var(--ark-text);
   --ark-button-primary-color: var(--ark-surface);
 
+  /* Scrollbar */
+  --ark-scrollbar-color: rgb(255 255 255 / 0.2);
+
   /* Input */
   --ark-color-scheme: dark;
 

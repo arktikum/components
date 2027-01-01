@@ -5,6 +5,7 @@
 }
 
 .popover {
+  composes: ark-scrollbar from global;
   position: fixed;
   inset: 0 auto auto 0;
   display: flex;
