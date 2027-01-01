@@ -1,0 +1,26 @@
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 20px;
+  overflow: auto;
+  background: var(--pg-surface);
+  border-radius: 12px;
+  font-size: var(--pg-font-size);
+}
+
+.title {
+  margin-bottom: 10px;
+  color: var(--pg-text-secondary);
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  max-width: 400px;
+}

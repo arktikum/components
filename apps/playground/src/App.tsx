@@ -1,10 +1,5 @@
 import {
   Button,
-  CalendarIcon,
-  ChevronsUpDownIcon,
-  ColumnsIcon,
-  CriticalPathIcon,
-  CriticalPathOutlineIcon,
   GroupButton,
   IconButton,
   Select,
@@ -12,8 +7,6 @@ import {
   Switcher,
   SwitcherItem,
   ThemeIcon,
-  TodayFocusIcon,
-  TodayIcon,
 } from '@arktikum/components-react'
 import {
   Body,
@@ -32,6 +25,7 @@ import { useCallback, useLayoutEffect, useMemo, useState, type ChangeEvent } fro
 
 import styles from './App.module.css'
 import { CheckboxExample } from './CheckboxExample.tsx'
+import { ComponentsExample } from './ComponentsExample.tsx'
 import { FormExample } from './FormExample.tsx'
 import { GridExample } from './GridExample.tsx'
 import { ListColumnsExample } from './ListColumnsExample.tsx'
@@ -45,14 +39,7 @@ import '@arktikum/components-site/styles.css'
 
 const SAMPLE_SIZES = [10, 100, 1_000, 10_000, 100_000, 1_000_000] as const
 const TIME_UNITS = ['hour', 'day', 'week', 'month', 'quarter', 'year'] as const
-const HEADER_UNITS = [
-  { value: 'day', label: 'Day' },
-  { value: 'hour', label: 'Hours' },
-  { value: 'week', label: 'Week' },
-  { value: 'month', label: 'Month' },
-  { value: 'year', label: 'Year' },
-] as const
-const VIEWS = ['gantt', 'grid', 'timeline', 'calendar'] as const
+const VIEWS = ['gantt', 'grid', 'timeline', 'calendar', 'components'] as const
 const ZOOM_MIN = 5
 const ZOOM_MAX = 200
 
@@ -63,9 +50,7 @@ export function App() {
   const theme = selectedTheme ?? browserTheme
   const [zoom, setZoom] = useState(30)
   const [scale, setScale] = useState('day')
-  const [headerUnit, setHeaderUnit] = useState('day')
   const [view, setView] = useState('gantt')
-  const [showCriticalPath, setShowCriticalPath] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(true)
 
   useLayoutEffect(() => {
@@ -78,10 +63,6 @@ export function App() {
 
   const handleScaleChange = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
     setScale(event.target.value)
-  }, [])
-
-  const handleHeaderUnitChange = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
-    setHeaderUnit(event.target.value)
   }, [])
 
   const handleZoomIn = useCallback(() => {
@@ -100,16 +81,9 @@ export function App() {
     setSidebarOpen((current) => !current)
   }, [])
 
-  const toggleCriticalPath = useCallback(() => {
-    setShowCriticalPath((current) => !current)
-  }, [])
-
-  const headerUnitShortLabel = HEADER_UNITS.find(({ value }) => value === headerUnit)?.label.charAt(0)
-
   const summary = useMemo(
-    () =>
-      `${sampleSize.toLocaleString()} rows · ${zoom}px per unit · ${scale} · ${view} · critical path ${showCriticalPath ? 'on' : 'off'}`,
-    [sampleSize, zoom, scale, view, showCriticalPath]
+    () => `${sampleSize.toLocaleString()} rows · ${zoom}px per unit · ${scale} · ${view}`,
+    [sampleSize, zoom, scale, view]
   )
 
   return (
@@ -141,124 +115,13 @@ export function App() {
                 </SwitcherItem>
               ))}
             </Switcher>
-            <GroupButton aria-label="Zoom">
-              <Button
-                variant="icon"
-                onClick={handleZoomOut}
-                title="Zoom out"
-              >
-                −
-              </Button>
-              <Button
-                variant="icon"
-                onClick={handleZoomIn}
-                title="Zoom in"
-              >
-                +
-              </Button>
-            </GroupButton>
             <Button>Apply</Button>
             <Button variant="primary">Primary</Button>
             <PopupsExample />
             <MenuExample />
             <FormExample />
             <ToastExample />
-            <Select
-              value={headerUnit}
-              width="fitContent"
-              onChange={handleHeaderUnitChange}
-              aria-label="Unit"
-              title="Unit"
-            >
-              {HEADER_UNITS.map(({ value, label }) => (
-                <option
-                  key={value}
-                  value={value}
-                >
-                  {label}
-                </option>
-              ))}
-            </Select>
-            <Select
-              value={headerUnit}
-              width="fitContent"
-              divider
-              selectedLabel={headerUnitShortLabel}
-              onChange={handleHeaderUnitChange}
-              aria-label="Unit (short label)"
-              title="Unit (short label)"
-            >
-              {HEADER_UNITS.map(({ value, label }) => (
-                <option
-                  key={value}
-                  value={value}
-                >
-                  {label}
-                </option>
-              ))}
-            </Select>
-            <Select
-              value={headerUnit}
-              variant="open"
-              width="fitContent"
-              onChange={handleHeaderUnitChange}
-              aria-label="Unit (open)"
-              title="Unit (open)"
-            >
-              {HEADER_UNITS.map(({ value, label }) => (
-                <option
-                  key={value}
-                  value={value}
-                >
-                  {label}
-                </option>
-              ))}
-            </Select>
-            <Select
-              value={headerUnit}
-              variant="open"
-              width="fitContent"
-              icon={<ChevronsUpDownIcon />}
-              onChange={handleHeaderUnitChange}
-              aria-label="Unit (open, custom icon)"
-              title="Unit (open, custom icon)"
-            >
-              {HEADER_UNITS.map(({ value, label }) => (
-                <option
-                  key={value}
-                  value={value}
-                >
-                  {label}
-                </option>
-              ))}
-            </Select>
             <Button variant="link">Go to</Button>
-            <IconButton title="Go to today">
-              <TodayIcon />
-            </IconButton>
-            <IconButton title="Go to today">
-              <TodayFocusIcon />
-            </IconButton>
-            <IconButton title="Date format">
-              <CalendarIcon />
-            </IconButton>
-            <IconButton title="Columns">
-              <ColumnsIcon />
-            </IconButton>
-            <IconButton
-              onClick={toggleCriticalPath}
-              checked={showCriticalPath}
-              title="Show critical path"
-            >
-              <CriticalPathIcon />
-            </IconButton>
-            <IconButton
-              onClick={toggleCriticalPath}
-              checked={showCriticalPath}
-              title="Show critical path"
-            >
-              <CriticalPathOutlineIcon />
-            </IconButton>
             <IconButton
               onClick={toggleTheme}
               title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
@@ -280,9 +143,9 @@ export function App() {
               onCollapse={toggleSidebar}
             />
           )}
-          {view === 'grid' ? (
-            <GridExample />
-          ) : (
+          {view === 'grid' && <GridExample />}
+          {view === 'components' && <ComponentsExample />}
+          {view !== 'grid' && view !== 'components' && (
             <div
               className={styles.stage}
               role="img"
