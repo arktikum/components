@@ -18,18 +18,32 @@
   flex-direction: column;
   min-height: 0;
   min-width: 0;
+}
+
+.left .content {
   margin-right: 4px;
+}
+
+.right .content {
+  margin-left: 4px;
 }
 
 .resizeHandle {
   position: absolute;
   top: 0;
-  right: -4px;
   bottom: 0;
   width: 6px;
   cursor: col-resize;
   touch-action: none;
   z-index: 4;
+}
+
+.left .resizeHandle {
+  right: -4px;
+}
+
+.right .resizeHandle {
+  left: -4px;
 }
 
 .island .resizeHandle {

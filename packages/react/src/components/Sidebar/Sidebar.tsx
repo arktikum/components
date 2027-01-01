@@ -8,6 +8,8 @@ import styles from './Sidebar.module.css'
 
 export interface SidebarProps {
   className?: string
+  /** Where the sidebar is, it is resized by the opposite edge */
+  side?: 'left' | 'right'
   variant?: 'island' | 'default'
   minWidth?: number
   maxWidth?: number
@@ -22,9 +24,10 @@ export interface SidebarProps {
   children?: ReactNode
 }
 
-/** Panel with a width that can be changed by dragging its right edge. */
+/** Panel with a width that can be changed by dragging its inner edge. */
 export function Sidebar({
   className,
+  side = 'left',
   variant = 'default',
   minWidth = 160,
   maxWidth = 600,
@@ -59,7 +62,8 @@ export function Sidebar({
     const drag = resizeDragRef.current
     if (!drag) return
 
-    const next = Math.min(maxWidth, Math.max(minWidth, drag.startWidth + e.clientX - drag.startX))
+    const offset = side === 'left' ? e.clientX - drag.startX : drag.startX - e.clientX
+    const next = Math.min(maxWidth, Math.max(minWidth, drag.startWidth + offset))
     setWidth(next)
     return next
   }
@@ -76,7 +80,7 @@ export function Sidebar({
   return (
     <div
       ref={sidebarRef}
-      className={cx(styles.sidebar, variant === 'island' && styles.island, className)}
+      className={cx(styles.sidebar, styles[side], variant === 'island' && styles.island, className)}
       style={width !== undefined ? { width, minWidth: width } : undefined}
     >
       <div className={styles.content}>{children}</div>

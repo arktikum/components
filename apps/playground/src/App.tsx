@@ -32,6 +32,7 @@ import { ListColumnsExample } from './ListColumnsExample.tsx'
 import { ListExample } from './ListExample.tsx'
 import { MenuExample } from './MenuExample.tsx'
 import { PopupsExample } from './PopupsExample.tsx'
+import { RightSidebarExample } from './RightSidebarExample.tsx'
 import { ToastExample } from './ToastExample.tsx'
 
 import '@arktikum/components-react/styles.css'
@@ -143,94 +144,97 @@ export function App() {
               onCollapse={toggleSidebar}
             />
           )}
-          {view === 'grid' && <GridExample />}
-          {view === 'components' && <ComponentsExample />}
-          {view !== 'grid' && view !== 'components' && (
-            <div
-              className={styles.stage}
-              role="img"
-              aria-label="Gantt chart placeholder"
-            >
-              <p className={styles.stageTitle}>Gantt chart placeholder</p>
-              <p className={styles.stageMeta}>{summary}</p>
-            </div>
-          )}
+          <div className={styles.main}>
+            {view === 'grid' && <GridExample />}
+            {view === 'components' && <ComponentsExample />}
+            {view !== 'grid' && view !== 'components' && (
+              <div
+                className={styles.stage}
+                role="img"
+                aria-label="Gantt chart placeholder"
+              >
+                <p className={styles.stageTitle}>Gantt chart placeholder</p>
+                <p className={styles.stageMeta}>{summary}</p>
+              </div>
+            )}
+
+            <FloatingToolbar>
+              <FloatingToolbarSection>
+                <FloatingToolbarField label="Sample:">
+                  <Select
+                    value={sampleSize}
+                    onChange={handleSampleSizeChange}
+                    title="Sample size"
+                  >
+                    {SAMPLE_SIZES.map((size) => (
+                      <option
+                        key={size}
+                        value={size}
+                      >
+                        {size.toLocaleString()}
+                      </option>
+                    ))}
+                  </Select>
+                </FloatingToolbarField>
+
+                <FloatingToolbarField label="Rows:">
+                  <FloatingToolbarFieldValue>{sampleSize.toLocaleString()}</FloatingToolbarFieldValue>
+                </FloatingToolbarField>
+
+                <FloatingToolbarField label="Theme:">
+                  <Button
+                    variant="icon"
+                    onClick={toggleTheme}
+                    title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+                  >
+                    <ThemeIcon variant={theme === 'light' ? 'moon' : 'sun'} />
+                  </Button>
+                </FloatingToolbarField>
+              </FloatingToolbarSection>
+
+              <FloatingToolbarDivider />
+
+              <FloatingToolbarSection>
+                <FloatingToolbarField label="Zoom:">
+                  <GroupButton aria-label="Zoom">
+                    <Button
+                      variant="icon"
+                      onClick={handleZoomOut}
+                      title="Zoom out"
+                    >
+                      −
+                    </Button>
+                    <Button
+                      variant="icon"
+                      onClick={handleZoomIn}
+                      title="Zoom in"
+                    >
+                      +
+                    </Button>
+                  </GroupButton>
+                </FloatingToolbarField>
+
+                <FloatingToolbarField label="Scale:">
+                  <Select
+                    value={scale}
+                    onChange={handleScaleChange}
+                    title="Time scale"
+                  >
+                    {TIME_UNITS.map((unit) => (
+                      <option
+                        key={unit}
+                        value={unit}
+                      >
+                        {unit.charAt(0).toUpperCase() + unit.slice(1)}
+                      </option>
+                    ))}
+                  </Select>
+                </FloatingToolbarField>
+              </FloatingToolbarSection>
+            </FloatingToolbar>
+          </div>
+          {view === 'gantt' && <RightSidebarExample />}
         </div>
-
-        <FloatingToolbar>
-          <FloatingToolbarSection>
-            <FloatingToolbarField label="Sample:">
-              <Select
-                value={sampleSize}
-                onChange={handleSampleSizeChange}
-                title="Sample size"
-              >
-                {SAMPLE_SIZES.map((size) => (
-                  <option
-                    key={size}
-                    value={size}
-                  >
-                    {size.toLocaleString()}
-                  </option>
-                ))}
-              </Select>
-            </FloatingToolbarField>
-
-            <FloatingToolbarField label="Rows:">
-              <FloatingToolbarFieldValue>{sampleSize.toLocaleString()}</FloatingToolbarFieldValue>
-            </FloatingToolbarField>
-
-            <FloatingToolbarField label="Theme:">
-              <Button
-                variant="icon"
-                onClick={toggleTheme}
-                title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-              >
-                <ThemeIcon variant={theme === 'light' ? 'moon' : 'sun'} />
-              </Button>
-            </FloatingToolbarField>
-          </FloatingToolbarSection>
-
-          <FloatingToolbarDivider />
-
-          <FloatingToolbarSection>
-            <FloatingToolbarField label="Zoom:">
-              <GroupButton aria-label="Zoom">
-                <Button
-                  variant="icon"
-                  onClick={handleZoomOut}
-                  title="Zoom out"
-                >
-                  −
-                </Button>
-                <Button
-                  variant="icon"
-                  onClick={handleZoomIn}
-                  title="Zoom in"
-                >
-                  +
-                </Button>
-              </GroupButton>
-            </FloatingToolbarField>
-
-            <FloatingToolbarField label="Scale:">
-              <Select
-                value={scale}
-                onChange={handleScaleChange}
-                title="Time scale"
-              >
-                {TIME_UNITS.map((unit) => (
-                  <option
-                    key={unit}
-                    value={unit}
-                  >
-                    {unit.charAt(0).toUpperCase() + unit.slice(1)}
-                  </option>
-                ))}
-              </Select>
-            </FloatingToolbarField>
-          </FloatingToolbarSection>
-        </FloatingToolbar>
       </Body>
     </Layout>
   )

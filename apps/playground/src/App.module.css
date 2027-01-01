@@ -4,6 +4,13 @@
   display: flex;
 }
 
+.main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
 .stage {
   flex: 1;
   display: flex;
