@@ -26,6 +26,7 @@ import { useCallback, useLayoutEffect, useMemo, useState, type ChangeEvent } fro
 import styles from './App.module.css'
 import { CheckboxExample } from './CheckboxExample.tsx'
 import { ComponentsExample } from './ComponentsExample.tsx'
+import { FilterMenuExample } from './FilterMenuExample.tsx'
 import { FormExample } from './FormExample.tsx'
 import { GridExample } from './GridExample.tsx'
 import { ListColumnsExample } from './ListColumnsExample.tsx'
@@ -120,6 +121,7 @@ export function App() {
             <Button variant="primary">Primary</Button>
             <PopupsExample />
             <MenuExample />
+            <FilterMenuExample />
             <FormExample />
             <ToastExample />
             <Button variant="link">Go to</Button>

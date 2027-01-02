@@ -9,3 +9,6 @@ export type { MenuItemProps } from './MenuItem.tsx'
 
 export { MenuSection } from './MenuSection.tsx'
 export type { MenuSectionProps } from './MenuSection.tsx'
+
+export { SubMenu } from './SubMenu.tsx'
+export type { SubMenuProps } from './SubMenu.tsx'

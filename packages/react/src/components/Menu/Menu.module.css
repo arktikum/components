@@ -24,7 +24,8 @@ button.item {
   cursor: pointer;
 }
 
-button.item:focus {
+button.item:focus,
+button.item[aria-expanded='true'] {
   background: var(--ark-list-row-hover);
 }
 
@@ -45,6 +46,16 @@ button.item:disabled {
   padding-left: 16px;
   color: var(--ark-text-muted);
   font: inherit;
+}
+
+.item > .subMenuIcon {
+  margin-left: auto;
+  transform: rotate(-90deg);
+}
+
+/* Its first item is next to the one that opens it, in spite of the padding and the border */
+.subMenu {
+  margin-top: -5px;
 }
 
 .section {
